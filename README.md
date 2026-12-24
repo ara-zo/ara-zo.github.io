@@ -25,17 +25,18 @@ assets/img/           픽셀 그림(scene.svg, pet.svg, icon-*.svg), 링크 미�
 
 | 장 | 파일 이름 | 넣을 화면 |
 | --- | --- | --- |
-| 05 커머스 백엔드 | `commerce-bundle.png` | 자사 쇼핑몰의 묶음 주문 화면 |
-| 06 WMS 백엔드 | `wms-screen.png`, `wms-inbound.png` | 재고 실사 화면 |
-| 07 사내 개발 포털 | `portal-map.png` | 서비스 관계 지도 |
-| 07 사내 개발 포털 | `portal-home.png` | 서비스 현황·최근 배포와 장애 이력 (첫 화면) |
-| 08 개발 문화 | `culture-pr-slack.png` | PR 슬랙 알림 캡처 |
-| 09 플랫폼 재구축 | `platform-home.png`, `platform-products.png`, `platform-shipping-before.png`, `platform-shipping.png` | 새로 런칭한 고객 화면, 배송비 계산기 리뉴얼 전후 |
-| 14 사이드 프로젝트 | `token-pet.png`, `token-pet-stats.png`, `token-pet-pr.png` | Token Pet 위젯: 돌보기·기록·PR 우편함 (600×780) |
+| 05 커머스 백엔드 | `commerce-bundle.webp` | 자사 쇼핑몰의 묶음 주문 화면 |
+| 06 WMS 백엔드 | `wms-screen.webp`, `wms-inbound.webp` | 재고 실사 화면 |
+| 07 사내 개발 포털 | `portal-map.webp` | 서비스 관계 지도 |
+| 07 사내 개발 포털 | `portal-home.webp` | 서비스 현황·최근 배포와 장애 이력 (첫 화면) |
+| 08 개발 문화 | `culture-pr-slack.webp` | PR 슬랙 알림 캡처 |
+| 09 플랫폼 재구축 | `platform-home.webp`, `platform-products.webp`, `platform-shipping-before.webp`, `platform-shipping.webp` | 새로 런칭한 고객 화면, 배송비 계산기 리뉴얼 전후 |
+| 14 사이드 프로젝트 | `token-pet.webp`, `token-pet-stats.webp`, `token-pet-pr.webp` | Token Pet 위젯: 돌보기·기록·PR 우편함 (600×780) |
 
 - 05~09장의 칸은 옆 칸 높이를 따라가서 비율이 화면 크기마다 조금 달라진다(07장의 두 칸은 2:1 고정). 가로로 긴 캡처(16:10 안팎)가 잘 맞는다.
 - 그림은 잘리지 않고 칸 안에 전부 보인다. 그림의 비율은 칸 크기를 바꾸지 않으므로, 세로로 긴 캡처를 넣으면 양옆이 비어 작게 보인다. 칸을 꽉 채우고 위쪽 기준으로 자르려면 그 `<figure class="shot">`에 `shot--cover`를 붙인다.
 - 한 칸에 그림을 두 장 이상 넣으려면 `<img …>` 줄을 이어서 적고 그림마다 `data-caption`에 설명을 쓴다. ‹ › 단추, 밀기, ←·→로 넘긴다(`assets/js/shots.js`). PDF에는 첫 그림만 나온다. 비율이 비슷한 그림끼리 넣는다.
+- 화면 캡처는 폭 1600px 이하의 WebP로 넣는다(`cwebp -q 84 -sharp_yuv -resize 1600 0 in.png -o out.webp`). 처음 올린 PNG 13장이 5.1MB였고 WebP로 0.6MB가 됐다. 바탕이 투명한 그림은 `-lossless`로 바꾼다. `og.png`는 링크 미리보기용이라 PNG로 둔다.
 - 파일 이름은 바꿔도 된다. `<img src>`와 맞추면 된다. 회사 내부 화면은 공개해도 되는 범위인지 확인하고, 필요하면 가린 뒤 넣는다.
 - 칸이 필요 없으면 그 `<figure class="shot">…</figure>`를 통째로 지운다.
 

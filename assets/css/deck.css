@@ -321,6 +321,10 @@ a.chip:hover { border-color: var(--coin); color: var(--ink); }
 /* 카드 안의 지표 줄: 막대 하나 + 작은 숫자들 */
 .kpis { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: stretch; }
 .kpis--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* 두 개만 놓는 지표는 칸이 커서 숫자도 키운다 */
+.kpis--2 .kpi { gap: 8px; padding: 14px 20px; }
+.kpis--2 .kpi b { font-size: clamp(32px, 1.7vw + 1.3vh, 44px); }
+.kpis--2 .kpi span { font-size: 13.5px; }
 .kpis > .meter { align-content: center; padding: 10px 14px; border-radius: 14px; background: var(--tile); }
 .kpi { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 10px 16px; border-radius: 14px; background: var(--tile); }
 .kpi b { font-family: var(--pixel); font-weight: 400; font-size: clamp(22px, 1.1vw + 0.7vh, 28px); line-height: 1.15; color: var(--coin); }
