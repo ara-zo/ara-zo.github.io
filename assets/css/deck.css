@@ -1,0 +1,894 @@
+/* =========================================================
+   Jo A Ra — Portfolio deck
+   한 화면 = 슬라이드 한 장. 스크롤 스냅 + 키보드 이동.
+   색과 모양은 사이드 프로젝트 Token Pet의 화면에서 가져왔다:
+   남보라 바탕, 코인 노랑, 펫 분홍, 민트, 영문·숫자 라벨의 픽셀 글꼴.
+   ========================================================= */
+
+:root {
+  /* 면: 뒤에서 앞으로 갈수록 밝다 */
+  --bg: #1c1a2e;      /* 바탕 */
+  --floor: #1f1c36;   /* 탭 줄, 장면 바닥 */
+  --panel: #23203a;   /* 카드, 위젯 */
+  --scene: #2a2748;   /* 그림 장면, 이미지 칸 */
+  --tile: #2d2a4a;    /* 카드 안의 칸 */
+  --raise: #3a3660;   /* 알약, 테두리 */
+  --edge: #4a4677;    /* 짙은 테두리, 별 */
+
+  /* 글자. 가장 어두운 --ink-3도 --tile 위에서 대비 4.5:1 이상 */
+  --ink: #f4f1ff;
+  --ink-2: #c9c3e6;
+  --ink-3: #a9a3c9;
+
+  /* 강조색 */
+  --coin: #f5c451;
+  --coin-deep: #9a6e12;
+  --coin-soft: rgba(245, 196, 81, 0.14);
+  --mint: #6fe3b3;
+  --mint-soft: rgba(111, 227, 179, 0.14);
+  --sky: #8fb4ff;
+  --sky-soft: rgba(143, 180, 255, 0.16);
+  --pink: #ffb7c5;
+  --rose: #f38ba3;
+
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  /* 픽셀 글꼴에는 한글이 없다. 영문·숫자에만 쓰고, 한글이 섞이면 뒤의 글꼴로 넘어간다. */
+  --pixel: "Silkscreen", "Pretendard Variable", Pretendard, ui-monospace, Menlo, monospace;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --pad-x: clamp(20px, 5.5vw, 96px);
+  --pad-y: clamp(18px, 3.6vh, 44px);
+  --radius: 20px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+  color-scheme: dark; /* 스크롤 막대 같은 브라우저 기본 부품도 어둡게 */
+}
+
+/* 필수 스냅과 화면보다 긴 장이 만나면 Chrome은 그 장 끝에서 휠이 멈추고 WebKit은 남은 부분을 건너뛴다.
+   그래서 스냅을 켜는 조건을 폭에 따라 나눈다.
+   - 본문이 두 칸으로 놓이는 폭(1081px)부터는 장이 거의 다 한 화면에 들어가므로 켠다. 넘치는 장은
+     deck.js가 줄여 맞춘다(0.6배로도 넘치면 그 장 안에서 스크롤한다). 스크립트가 꺼져 있으면 줄여 맞출
+     수 없으므로 켜지 않는다. deck.js가 시작하면서 <html>에 snap을 붙였을 때만 켠다.
+   - 960~1080px에서는 본문이 한 칸으로 접혀 장이 길어진다. 모든 장이 들어갈 때만 deck.js가
+     <html>에 snap-fit을 붙여 켠다.
+   두 조건은 deck.js의 wideQuery, bandQuery와 같아야 한다. */
+@media (min-width: 1081px) and (min-height: 640px) {
+  html.snap { scroll-snap-type: y mandatory; }
+}
+@media screen and (min-width: 960px) and (min-height: 640px) {
+  html.snap-fit { scroll-snap-type: y mandatory; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+img, svg { max-width: 100%; display: block; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, h4 { margin: 0; font-weight: 700; }
+strong { font-weight: 700; }
+figure { margin: 0; }
+i, em { font-style: normal; }
+code { font-family: var(--mono); }
+
+/* 픽셀 글꼴. 영문·숫자에만 붙인다. */
+.px {
+  font-family: var(--pixel);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- 슬라이드 프레임 ---------- */
+
+.slide {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad-y) var(--pad-x);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  border-bottom: 2px solid var(--panel);
+}
+
+.slide__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--tile);
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.slide__head b { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; font-weight: 700; color: var(--ink); }
+.slide__head .px { font-size: 13px; color: var(--coin); }
+.head-sub { font-weight: 500; color: var(--ink-3); }
+.slide__head [data-num] { flex: none; font-family: var(--pixel); font-size: 13px; letter-spacing: 0.06em; }
+
+.slide__body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 2.6vh, 28px);
+  padding: clamp(14px, 3vh, 36px) 0 clamp(8px, 1.5vh, 16px);
+}
+
+/* ---------- 타이포 ---------- */
+
+.kicker {
+  font-family: var(--pixel);
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--coin);
+}
+
+.title {
+  font-size: clamp(26px, 2.1vw + 1.1vh, 44px);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.035em;
+  max-width: 27em;
+  text-wrap: balance;
+}
+.title em { color: var(--coin); }
+
+.lead {
+  font-size: clamp(15px, 0.6vw + 0.8vh, 18px);
+  color: var(--ink-2);
+  max-width: 64ch;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.title-block { display: flex; flex-direction: column; gap: 10px; }
+/* 제목 묶음과 본문 사이를 본문 안 묶음 사이보다 넓게 띄운다 */
+.slide__body > .title-block { margin-bottom: clamp(4px, 1.2vh, 14px); }
+
+.note { font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
+
+/* ---------- 레이아웃 ---------- */
+
+.grid { display: grid; gap: clamp(10px, 1.2vw, 16px); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(14px, 2vw, 28px); align-items: center; }
+.split--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* 칸 비율. 인라인 style로 쓰면 아래 "작은 화면" 규칙(한 칸으로 접기)을 덮어써서 폰에서도 두 칸이 된다.
+   클래스로 두고 이 파일에서 그 규칙보다 앞에 둔다. */
+.cols-7-5 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.grid > *, .split > * { min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: clamp(10px, 1.2vw, 16px); }
+.stack--even > * { flex: 1; }
+/* 두 칸의 높이를 맞춘다. 이미지 칸은 옆 칸 높이를 따라간다(아래 "이미지 칸"). */
+.split--fill { align-items: stretch; }
+.split--fill > .card > .kpis:last-child { flex: 1; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* ---------- 카드 ---------- */
+
+.card {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: clamp(14px, 1.2vw + 0.4vh, 22px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card h3 {
+  font-size: clamp(15px, 0.5vw + 0.7vh, 18px);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.card h3 small { margin-left: 6px; font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
+.card p, .card li { font-size: clamp(13px, 0.35vw + 0.6vh, 15px); color: var(--ink-2); line-height: 1.6; text-wrap: pretty; }
+.card p.note { font-size: 12.5px; color: var(--ink-3); }
+/* 라벨: 영문·숫자는 픽셀 글꼴, 한글(.label--ko)은 본문 글꼴 */
+.label {
+  font-family: var(--pixel);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.label--ko { font-family: var(--sans); font-size: 12.5px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--coin); }
+.label--gap { margin-top: 6px; }
+/* Token Pet에서 고른 카드에 두르는 노란 테두리 */
+.card--pick { box-shadow: inset 0 0 0 2px var(--coin); }
+/* 가로로 긴 카드: 왼쪽에 라벨, 오른쪽에 제목과 글 */
+.card--row { flex-direction: row; align-items: center; gap: clamp(12px, 1.4vw, 20px); }
+.card--row > .label { flex: none; width: 64px; }
+.card--row > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+/* 첫 줄(숫자)은 제 높이, 나머지 줄은 남은 높이를 고르게 나눈다 */
+.stack--rows > .card { flex: 1; }
+
+/* 네모 점. 픽셀 그림과 같은 모양 */
+.bullets li { position: relative; padding-left: 16px; }
+.bullets li + li { margin-top: 4px; }
+.bullets li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  background: var(--edge);
+}
+.bullets li b { margin-right: 6px; color: var(--ink); }
+
+/* 숫자가 앞에 서는 카드 */
+.card--num { flex-direction: row; align-items: center; gap: clamp(14px, 1.6vw, 24px); }
+.card--num > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.num {
+  flex: none;
+  width: clamp(108px, 9vw, 132px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: clamp(32px, 2vw + 1vh, 44px);
+  line-height: 1;
+  color: var(--coin);
+}
+.num small { font-family: var(--sans); font-size: 12.5px; font-weight: 600; line-height: 1.3; color: var(--ink-2); }
+
+/* 카드 안의 칸 */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; flex: 1; }
+.tile { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--tile); }
+.tile > b { font-size: 13.5px; letter-spacing: -0.01em; color: var(--ink); }
+
+/* ---------- 알약 · 태그 ---------- */
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1.5px solid var(--raise);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+a.chip { text-decoration: none; transition: border-color .2s, color .2s; }
+.chip--link { color: var(--sky); }
+a.chip:hover { border-color: var(--coin); color: var(--ink); }
+/* 아직 채우지 않은 자리. 이미지 칸과 같은 점선 */
+.chip--todo { border-style: dashed; border-color: var(--edge); color: var(--ink-3); }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: 1px solid var(--raise);
+  border-radius: 999px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.tile .tag, .tag--fill { background: var(--raise); }
+.tag--coin { border-color: transparent; background: var(--coin-soft); color: var(--coin); }
+.tag--mint { border-color: transparent; background: var(--mint-soft); color: var(--mint); }
+.tag--link { border-color: transparent; background: var(--sky-soft); color: var(--sky); text-decoration: none; transition: filter .2s; }
+.tag--link:hover { filter: brightness(1.2); }
+
+/* ---------- 숫자 ---------- */
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: clamp(10px, 1.2vw, 16px); }
+.stats--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stats--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stat { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; border-radius: var(--radius); background: var(--panel); }
+.stat b {
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: clamp(28px, 1.6vw + 1vh, 40px);
+  line-height: 1.1;
+  color: var(--coin);
+}
+.stat b small, .kpi b small { margin-left: 4px; font-family: var(--sans); font-size: 0.48em; font-weight: 700; color: var(--ink); }
+.stat span { font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+
+/* 카드 안의 지표 줄: 막대 하나 + 작은 숫자들 */
+.kpis { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: stretch; }
+.kpis--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kpis > .meter { align-content: center; padding: 10px 14px; border-radius: 14px; background: var(--tile); }
+.kpi { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 10px 16px; border-radius: 14px; background: var(--tile); }
+.kpi b { font-family: var(--pixel); font-weight: 400; font-size: clamp(22px, 1.1vw + 0.7vh, 28px); line-height: 1.15; color: var(--coin); }
+.kpi span { font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+
+/* 미터: 한계(100%)에 대한 비율 하나. 이름과 값을 글자로 같이 적어 색에만 기대지 않는다.
+   빈 트랙은 채움과 같은 색을 옅게 깐다. */
+.meters { display: flex; flex-direction: column; gap: 12px; }
+.meter { --fill: var(--mint); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: baseline; }
+.meter--coin { --fill: var(--coin); }
+.meter__name { font-size: 13.5px; color: var(--ink-2); line-height: 1.4; }
+.meter__val { font-family: var(--pixel); font-weight: 400; font-size: 14px; letter-spacing: 0.04em; color: var(--ink); }
+.meter__bar {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--raise);
+  background: color-mix(in srgb, var(--fill) 20%, var(--panel));
+}
+.meter__bar i { display: block; height: 100%; width: var(--v); border-radius: inherit; background: var(--fill); }
+/* 목표선 */
+.meter--goal .meter__bar::after {
+  content: "";
+  position: absolute;
+  left: var(--goal);
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--panel);
+}
+.kpis > .meter--goal .meter__bar::after { box-shadow: 0 0 0 2px var(--tile); }
+
+/* 전후 비교 막대: 강조할 막대 하나만 색을 쓰고 나머지는 회색 */
+.bars { display: flex; flex-direction: column; gap: 10px; margin: 4px 0; }
+.bars__row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 76px; gap: 12px; align-items: center; }
+.bars__name { font-size: 13.5px; color: var(--ink-2); }
+.bars__track { display: block; }
+.bars__track i { display: block; height: 18px; border-radius: 0 4px 4px 0; background: #6d6896; }
+.bars__val { font-family: var(--pixel); font-weight: 400; font-size: 18px; line-height: 1; text-align: right; color: var(--ink-2); }
+.bars__val small { margin-left: 3px; font-family: var(--sans); font-size: 12px; font-weight: 600; }
+.bars__row.is-hit .bars__track i { background: var(--mint); }
+.bars__row.is-hit .bars__val, .bars__row.is-hit .bars__name { color: var(--ink); }
+
+/* ---------- 흐름: 번호가 붙은 단계 ---------- */
+
+.route { display: flex; flex-wrap: wrap; gap: 8px 22px; counter-reset: step; }
+.route li {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 7px;
+  border-radius: 12px;
+  background: var(--tile);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.route li::before {
+  counter-increment: step;
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--raise);
+  font-family: var(--pixel);
+  font-size: 11px;
+  color: var(--coin);
+}
+/* 화살표는 뒤 단계의 앞에 붙인다. 줄이 바뀌어도 화살표가 줄 끝에 혼자 남지 않는다. */
+.route li + li::after {
+  content: "";
+  position: absolute;
+  left: -15px;
+  top: 50%;
+  width: 8px;
+  height: 10px;
+  transform: translateY(-50%);
+  background: var(--edge);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.route--sm { gap: 6px 18px; }
+.route--sm li { padding: 4px 10px 4px 5px; font-size: 12.5px; border-radius: 10px; }
+.route--sm li::before { width: 18px; height: 18px; border-radius: 5px; }
+.route--sm li + li::after { left: -13px; }
+
+/* ---------- 이미지 칸 ----------
+   .shot__box 안에 <img>를 넣으면 안내 글(.shot__ph)이 사라지고 그림이 칸을 채운다. */
+
+.shot { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.shot__box {
+  position: relative;
+  aspect-ratio: var(--ar, 16 / 10);
+  max-height: 52vh;
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--scene);
+}
+/* 그림은 칸 위에 띄운다. 흐름에 두면 그림의 원래 비율이 칸 높이 계산에 들어가, 세로로 긴 캡처를
+   넣었을 때 칸이 옆 칸보다 길어지고 장이 화면을 넘친다. */
+.shot__box > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.shot--cover .shot__box > img { object-fit: cover; object-position: top center; }
+.shot__ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  border: 2px dashed var(--edge);
+  border-radius: inherit;
+  /* 모눈: 그림이 들어올 자리라는 표시 */
+  background-image: linear-gradient(var(--tile) 1px, transparent 1px), linear-gradient(90deg, var(--tile) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: center;
+}
+.shot__ph img { width: 32px; height: 32px; margin-bottom: 4px; image-rendering: pixelated; }
+.shot__ph b { font-size: 14.5px; letter-spacing: -0.01em; color: var(--ink); }
+.shot__ph code { font-size: 11.5px; color: var(--ink-3); }
+.shot__box:has(> img) .shot__ph { display: none; }
+.shot figcaption { font-size: 12.5px; line-height: 1.45; color: var(--ink-3); text-align: center; }
+/* 두 칸으로 놓이는 폭에서는 이미지 칸의 높이가 옆 칸을 따라간다. 비율(--ar)을 준 칸은 그 비율을 지킨다. */
+@media (min-width: 1081px) {
+  .split--fill > .shot { align-self: stretch; }
+  .split--fill > .shot:not([style*="--ar"]) > .shot__box { flex: 1 1 auto; aspect-ratio: auto; max-height: none; min-height: clamp(220px, 30vh, 320px); }
+  .split--fill > .stack > .grid:last-child { flex: 1; }
+}
+
+/* ---------- 경력 줄(스테이지) ---------- */
+
+.stages { display: flex; flex-direction: column; gap: 6px; }
+.stages li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: var(--panel);
+}
+.stages li.is-now { box-shadow: inset 0 0 0 2px var(--mint); }
+.stages__no { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--tile); font-size: 13px; letter-spacing: 0; color: var(--coin); }
+.stages__what { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.stages__what b { display: block; font-size: 14.5px; letter-spacing: -0.02em; color: var(--ink); }
+.stages__when { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
+.stages__when .px { font-size: 12px; color: var(--ink-2); }
+.stages li.is-now .stages__when { color: var(--mint); }
+
+/* ---------- 장 표지: 한 일 목록(퀘스트) ---------- */
+
+.quests { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1vw, 14px); }
+.quest {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  gap: 4px 12px;
+  align-items: start;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background .2s, box-shadow .2s;
+}
+.quest:hover, .quest:focus-visible { background: var(--tile); box-shadow: inset 0 0 0 2px var(--coin); outline: none; }
+.quest__icon { grid-row: 1 / span 4; width: 44px; height: 44px; padding: 6px; border-radius: 12px; background: var(--tile); image-rendering: pixelated; }
+.quest:hover .quest__icon, .quest:focus-visible .quest__icon { background: var(--raise); }
+.quest__no { font-size: 11px; letter-spacing: 0.06em; line-height: 1.5; color: var(--coin); }
+.quest b { font-size: 15.5px; letter-spacing: -0.02em; line-height: 1.35; }
+.quest__sub { font-size: 13px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+.quest__when { grid-column: 2; margin-top: 2px; font-size: 11px; letter-spacing: 0.06em; color: var(--ink-3); }
+
+/* ---------- 회사 카드와 그 안의 일 ---------- */
+
+.co { gap: 0; }
+.co__head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; }
+.co__head > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.co__icon { flex: none; width: 44px; height: 44px; padding: 6px; border-radius: 12px; background: var(--tile); image-rendering: pixelated; }
+
+.job { display: flex; flex-direction: column; gap: 6px; padding: 10px 0; border-top: 2px solid var(--tile); }
+.job:last-child { padding-bottom: 0; }
+.job h4 { font-size: 14.5px; letter-spacing: -0.02em; line-height: 1.4; }
+.job h4 i { margin-left: 6px; font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); white-space: nowrap; }
+
+/* 사업 목록(도감 줄) */
+.dex { display: flex; flex-direction: column; counter-reset: dex; }
+.dex li {
+  counter-increment: dex;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 7px 0;
+  border-top: 2px solid var(--tile);
+}
+.dex li:last-child { padding-bottom: 0; }
+.dex li::before { content: counter(dex, decimal-leading-zero); font-family: var(--pixel); font-size: 12px; color: var(--coin); }
+.card .dex__what { font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.dex__what b { display: block; font-size: 14px; letter-spacing: -0.02em; color: var(--ink); }
+.dex__meta { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 6px; max-width: 240px; }
+.dex__meta .px { flex-basis: 100%; text-align: right; font-size: 11px; letter-spacing: 0.04em; color: var(--ink-3); }
+.dex__meta .tag { font-size: 11.5px; padding: 1px 8px; }
+/* 좁은 칸에서는 기간·태그를 이름 아래로 내린다 */
+.dex--stack li { grid-template-columns: 24px minmax(0, 1fr); }
+.dex--stack .dex__meta { grid-column: 2; justify-content: flex-start; max-width: none; }
+.dex--stack .dex__meta .px { flex-basis: auto; margin-right: 4px; }
+
+/* ---------- 기술 ---------- */
+
+.skill-rows { display: grid; gap: 10px; }
+.skill-rows > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.skill-rows b { font-family: var(--pixel); font-weight: 400; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--coin); }
+.skill-rows .tag { font-size: 13.5px; padding: 3px 12px; color: var(--ink); }
+
+.side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 34%); gap: 16px; align-items: start; }
+.side__text { display: flex; flex-direction: column; gap: 8px; }
+.side h3 { font-size: clamp(18px, 0.8vw + 0.8vh, 22px); }
+
+/* ---------- 표지 ---------- */
+
+/* 밤하늘의 별: 4px 네모 하나를 그림자로 여러 번 찍는다 */
+.cover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  pointer-events: none;
+  box-shadow:
+    7vw 21vh 0 var(--edge), 16vw 72vh 0 var(--raise), 27vw 12vh 0 var(--raise), 38vw 84vh 0 var(--edge),
+    46vw 9vh 0 var(--edge), 55vw 91vh 0 var(--raise), 63vw 15vh 0 var(--raise), 72vw 6vh 0 var(--edge),
+    84vw 88vh 0 var(--edge), 91vw 13vh 0 var(--raise), 95vw 63vh 0 var(--edge), 3vw 90vh 0 var(--raise);
+}
+.cover { overflow: hidden; }
+.cover .slide__body { justify-content: center; gap: clamp(16px, 3.4vh, 36px); }
+.cover--hero .slide__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 72px);
+}
+.cover__text { display: flex; flex-direction: column; gap: clamp(16px, 3.2vh, 32px); }
+.cover__name {
+  font-size: clamp(48px, 6vw + 1vh, 104px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.cover__tagline { font-size: clamp(20px, 1.5vw + 0.8vh, 30px); font-weight: 600; line-height: 1.45; letter-spacing: -0.03em; max-width: 24em; }
+.cover__tagline em { color: var(--coin); }
+.cover__links { display: flex; flex-wrap: wrap; gap: 10px; }
+.cover__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border: 1.5px solid var(--edge);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color .2s, background .2s;
+}
+.cover__links a:hover { border-color: var(--coin); background: var(--panel); }
+.cover__links .chip { padding: 9px 18px; }
+.cover__hint { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-3); }
+.kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--edge);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+/* 표지 오른쪽: Token Pet 위젯을 본뜬 경력 상태창 */
+.widget {
+  justify-self: center;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 36px;
+  background: var(--panel);
+  box-shadow: 0 0 0 1.5px var(--raise), 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+}
+.widget__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.widget__name { display: flex; flex-direction: column; gap: 2px; }
+.widget__name b { font-size: 21px; letter-spacing: -0.02em; line-height: 1.2; }
+.widget__name .px { font-size: 12px; letter-spacing: 0.1em; color: var(--ink-3); }
+.coin-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--raise); }
+.coin-pill img { width: 16px; height: 16px; image-rendering: pixelated; }
+.coin-pill .px { font-size: 14px; color: var(--coin); }
+.widget__scene { position: relative; border-radius: 24px; overflow: hidden; background: var(--scene); aspect-ratio: 16 / 9; }
+.widget__scene img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.widget__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.widget__foot { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-3); }
+
+.bubble {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  max-width: calc(100% - 24px);
+  padding: 7px 14px;
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  bottom: -7px;
+  width: 12px;
+  height: 8px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 18px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  font-size: 15.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter .2s, border-color .2s, background .2s;
+}
+.btn--coin { background: var(--coin); color: var(--bg); }
+.btn--coin:hover { filter: brightness(1.08); }
+.btn--ghost { border-color: var(--edge); color: var(--ink); }
+.btn--ghost:hover { border-color: var(--coin); background: var(--tile); }
+
+/* 마지막 장 */
+.cover--end .slide__body { align-items: flex-start; }
+.end { position: relative; display: flex; align-items: flex-end; gap: 6px; }
+.end__pet { width: 96px; height: 88px; image-rendering: pixelated; }
+.bubble--end { position: relative; left: auto; top: auto; margin-bottom: 44px; }
+.bubble--end::after { right: auto; left: 14px; }
+.cover__name--end { font-size: clamp(40px, 4.4vw + 1vh, 80px); letter-spacing: -0.045em; line-height: 1.1; }
+.cover__tagline--end { font-weight: 500; color: var(--ink-2); }
+
+/* ---------- 내비게이션 ---------- */
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0;
+  background: var(--coin);
+  z-index: 30;
+  transition: width .3s ease;
+}
+
+.dots {
+  position: fixed;
+  right: clamp(1px, 1.4vw - 7px, 15px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+}
+/* 링크는 24×24px로 누르는 영역을 주고, 보이는 점(10px)은 ::before로 그린다.
+   창이 아주 낮으면(장 수 × 24px보다 낮으면) 높이를 나눠 줄여서 양 끝의 점이 화면 밖으로 나가지 않게 한다.
+   --n은 deck.js가 넣는 장 수다. */
+.dots a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: min(24px, (100vh - 16px) / var(--n, 15));
+}
+.dots a::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1.5px solid var(--ink-3);
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.dots a:hover::before { transform: scale(1.25); }
+.dots a.is-current::before { background: var(--coin); border-color: var(--coin); }
+.dots a span {
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s;
+}
+.dots a:hover span, .dots a:focus-visible span { opacity: 1; }
+.dots a:focus-visible { outline-offset: -2px; }
+
+/* ---------- 등장 애니메이션 ---------- */
+
+/* 글은 기본으로 보인다. <head>의 한 줄 스크립트가 <html>에 anim을 붙였을 때만 숨겼다가 띄운다.
+   스크립트가 꺼져 있거나 deck.js를 못 받으면 anim이 없거나 떼어져서 글이 그대로 보인다. */
+.anim .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.anim .is-visible .reveal { opacity: 1; transform: none; }
+.is-visible .reveal:nth-child(2) { transition-delay: .06s; }
+.is-visible .reveal:nth-child(3) { transition-delay: .12s; }
+.is-visible .reveal:nth-child(4) { transition-delay: .18s; }
+.is-visible .reveal:nth-child(5) { transition-delay: .24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .anim .reveal, .reveal { opacity: 1; transform: none; transition: none; }
+}
+/* 움직임 줄이기 설정의 나머지 규칙은 파일 맨 끝에 있다. 여기 두면 뒤에 오는 선언에 덮인다. */
+
+/* 가운뎃점과 그 앞 글자를 한 줄에 묶는다 (deck.js keepMiddleDots가 넣는 요소) */
+no-break { white-space: nowrap; }
+
+/* 키보드로 넘겨 초점을 받은 장은 화면 전체에 테두리를 두르지 않고, 머리의 밑줄을 노랗게 바꿔 표시한다. */
+.slide:focus { outline: none; }
+.slide:focus-visible .slide__head { border-bottom-color: var(--coin); }
+a:focus-visible { outline: 2px solid var(--coin); outline-offset: 3px; }
+
+/* ---------- 높이가 낮은 화면(예: 1280×720) ---------- */
+
+@media screen and (min-width: 761px) and (max-height: 800px) {
+  .slide { --pad-y: 14px; }
+  .slide__head { padding-bottom: 8px; }
+  .slide__body { gap: 12px; padding: 10px 0 4px; }
+  .title { font-size: clamp(24px, 1.6vw + 1vh, 34px); }
+  .lead { font-size: 14px; line-height: 1.55; }
+  .card { padding: 12px 15px; gap: 6px; }
+  .card p, .card li { font-size: 12.5px; line-height: 1.5; }
+  .stat { padding: 10px 14px; gap: 4px; }
+  .stat b { font-size: 28px; }
+  .stages li { padding: 6px 12px; }
+  .quest { padding: 11px 13px; }
+  .job { padding: 7px 0; gap: 4px; }
+  .dex li { padding: 5px 0; }
+  .tile { padding: 9px 12px; }
+  .shot__box { max-height: 46vh; }
+  .widget { gap: 14px; padding: 20px; border-radius: 30px; }
+  .btn { min-height: 44px; }
+}
+
+/* ---------- 세로 801~940px 창 (맥북 프로 14형 브라우저 창, 1600×900 등) ----------
+   글자 크기는 그대로 두고 여백만 줄인다. PDF로 저장할 때(1600×900 쪽)도 같은 여백을 쓴다. */
+
+@media screen and (min-width: 1081px) and (min-height: 801px) and (max-height: 940px), print {
+  .slide { --pad-y: 22px; }
+  .slide__body { gap: 14px; padding: 12px 0 6px; }
+  .slide__body > .title-block { margin-bottom: 2px; }
+  .card { padding: 14px 18px; gap: 6px; }
+  .lead { font-size: 15px; line-height: 1.55; }
+  .job { padding: 8px 0; }
+  .dex li { padding: 4px 0; }
+  .co__head { padding-bottom: 8px; }
+}
+
+/* ---------- 세로 690px 이하 창 (1366×768 노트북의 브라우저 창) ---------- */
+
+@media screen and (min-width: 1081px) and (max-height: 690px) {
+  .slide { --pad-y: 10px; }
+  .slide__head { padding-bottom: 6px; }
+  .slide__body { gap: 8px; padding: 8px 0 2px; }
+  .slide__body > .title-block { margin-bottom: 0; gap: 6px; }
+  .title { font-size: clamp(22px, 1.4vw + 1vh, 28px); }
+  .lead { font-size: 13px; line-height: 1.5; }
+  .card { padding: 10px 13px; gap: 4px; }
+  .job { padding: 5px 0; gap: 3px; }
+  .dex li { padding: 4px 0; }
+  .widget { gap: 10px; padding: 16px; }
+  .meters { gap: 8px; }
+}
+
+/* ---------- 작은 화면 ---------- */
+
+@media screen and (max-width: 1080px) {
+  .grid-4, .quests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split, .split--even, .cols-7-5 { grid-template-columns: 1fr; }
+  .cover--hero .slide__body { grid-template-columns: 1fr; }
+  .shot__box { max-height: none; }
+  .shot { max-width: 560px; width: 100%; margin: 0 auto; }
+  .side .shot { max-width: none; }
+}
+
+@media screen and (max-width: 760px) {
+  .grid-2, .grid-3, .grid-4, .quests, .tiles, .stats--3 { grid-template-columns: 1fr; }
+  .stats, .stats--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis, .kpis--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis > .meter { grid-column: 1 / -1; }
+  .card--num { flex-direction: column; align-items: flex-start; }
+  .num { width: auto; flex-direction: row; align-items: baseline; gap: 8px; }
+  .stages li { grid-template-columns: 32px minmax(0, 1fr); }
+  .stages__when { grid-column: 2; flex-direction: row; align-items: baseline; gap: 8px; }
+  .dex li { grid-template-columns: 24px minmax(0, 1fr); }
+  .dex__meta { grid-column: 2; justify-content: flex-start; max-width: none; }
+  .dex__meta .px { flex-basis: auto; margin-right: 4px; }
+  .skill-rows > div { grid-template-columns: 1fr; gap: 4px; }
+  .side { grid-template-columns: 1fr; }
+  .side .shot { max-width: 220px; }
+  .head-sub { display: none; }
+  .dots { display: none; }
+  .cover__hint { display: none; } /* 키보드 안내는 폰에서 쓸 일이 없다 */
+  .slide { min-height: auto; }
+  .cover { min-height: 100svh; }
+}
+
+/* ---------- 인쇄(PDF 저장) : 슬라이드 1장 = 1쪽 ---------- */
+
+@page { size: 1600px 900px; margin: 0; }
+
+@media print {
+  html, html.snap, html.snap-fit { scroll-snap-type: none; }
+  body { background: var(--bg); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .progress, .dots, .cover__hint { display: none !important; }
+  .slide {
+    width: 1600px;
+    height: 900px;
+    min-height: 0;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+    border: 0;
+    padding: 32px 80px;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .slide__body { zoom: 1 !important; } /* deck.js fitSlides가 화면용으로 건 배율 */
+  .shot__box { max-height: 420px; }
+}
+
+/* ---------- 움직임 줄이기 설정 ----------
+   이 블록은 파일 맨 끝에 둔다. 앞에 두면 같은 명시도의 뒤쪽 선언에 덮인다. */
+@media (prefers-reduced-motion: reduce) {
+  .progress, .dots a::before, .dots a span, .cover__links a, .quest, .btn, a.chip, .tag--link { transition: none; }
+}

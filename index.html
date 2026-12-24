@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jo A Ra — Backend Engineer Portfolio</title>
+  <meta name="description" content="크로스보더 커머스·물류 서비스에서 구매 자동화, 창고관리시스템(WMS), 사내 개발 포털을 만든 백엔드 개발자 Jo A Ra의 포트폴리오입니다.">
+  <meta name="author" content="Jo A Ra">
+  <!-- 검색 결과에 노출하지 않는다. 링크로 공유했을 때의 미리보기(og·twitter)는 그대로 쓴다.
+       robots.txt로 수집을 막으면 검색엔진이 이 태그를 읽지 못해 주소만 노출될 수 있으므로 robots.txt는 두지 않는다.
+       검색에 나오게 하려면 이 줄과 404.html의 같은 줄을 지운다. -->
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <link rel="canonical" href="https://ara-zo.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ara-zo.github.io/">
+  <meta property="og:title" content="Jo A Ra — Backend Engineer Portfolio">
+  <meta property="og:description" content="구매 자동화, 창고관리시스템(WMS), 사내 개발 포털을 만든 백엔드 개발자의 8년 11개월을 정리한 포트폴리오입니다.">
+  <meta property="og:site_name" content="Jo A Ra">
+  <meta property="og:image" content="https://ara-zo.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jo A Ra 포트폴리오 표지 — Backend Engineer · Java / Kotlin / Spring">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jo A Ra — Backend Engineer Portfolio">
+  <meta name="twitter:image" content="https://ara-zo.github.io/assets/img/og.png">
+  <meta name="theme-color" content="#1c1a2e">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="assets/img/pet.svg">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+  <link rel="stylesheet" href="assets/css/deck.css">
+  <!-- 등장 효과(.anim .reveal)를 켠다. deck.js를 못 받으면 anim을 떼서 글이 숨은 채로 남지 않게 한다. -->
+  <script>document.documentElement.classList.add("anim");setTimeout(function(){if(!window.__deckReady)document.documentElement.classList.remove("anim")},2500);</script>
+</head>
+<body>
+<main>
+
+<!-- ============================================================
+     01 · 표지
+     경력 연수와 레벨(LV.8, 8Y 11M, 다음 레벨까지 1개월)은 2026년 12월 기준이다.
+     ============================================================ -->
+<section class="slide cover cover--hero" data-title="표지">
+  <header class="slide__head"><b><i class="px">Jo A Ra</i></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="cover__text">
+      <p class="kicker reveal">Backend Engineer · Java / Kotlin / Spring</p>
+      <h1 class="cover__name reveal">Jo A Ra</h1>
+      <p class="cover__tagline reveal">주문부터 창고까지, <em>사람 손이 가던 일</em>을<br>시스템으로 옮기는 백엔드 개발자입니다.</p>
+      <ul class="chips reveal">
+        <li class="chip">경력 8년 11개월</li>
+        <li class="chip">커머스 · 물류 도메인</li>
+        <li class="chip">부산</li>
+      </ul>
+      <div class="cover__links reveal">
+        <a href="https://github.com/ara-zo" target="_blank" rel="noopener">GitHub · ara-zo</a>
+        <a href="https://jara102.tistory.com" target="_blank" rel="noopener">Blog · 자라</a>
+      </div>
+      <p class="cover__hint reveal"><span class="kbd">↓</span><span class="kbd">Space</span> 한 장씩 넘기기 · <span class="kbd">⌘/Ctrl P</span> PDF로 저장</p>
+    </div>
+
+    <aside class="widget reveal" aria-label="경력 요약">
+      <div class="widget__head">
+        <p class="widget__name"><b>Jo A Ra</b><i class="px">LV.8</i></p>
+        <p class="coin-pill"><img src="assets/img/icon-coin.svg" alt="" width="16" height="16"><i class="px">8Y 11M</i></p>
+      </div>
+      <div class="widget__scene">
+        <img src="assets/img/scene.svg" alt="밤의 창고 마을에서 분홍 펫이 택배 상자 옆에 서 있는 픽셀 그림" width="96" height="54">
+        <p class="bubble">오늘도 하나 자동화했다!</p>
+      </div>
+      <div class="meters">
+        <div class="meter meter--coin" style="--v:91.7%" role="img" aria-label="경력 8년 11개월. 다음 레벨인 9년까지 12개월 중 11개월을 채웠다">
+          <span class="meter__name">경력 · 2017.08부터</span><b class="meter__val">8Y 11M</b>
+          <span class="meter__bar"><i></i></span>
+        </div>
+        <div class="meter meter--goal" style="--v:90.4%;--goal:80%" role="img" aria-label="매입 자동화 프로젝트의 자동 매입 성공률 90.4퍼센트. 배포 후 3주간, 목표는 80퍼센트">
+          <span class="meter__name">자동 매입 성공률 · 배포 후 3주 · 목표 80%</span><b class="meter__val">90.4%</b>
+          <span class="meter__bar"><i></i></span>
+        </div>
+        <div class="meter" style="--v:86%" role="img" aria-label="2026년 4월 이후 담당한 코드 티켓 중 스펙 문서로 시작한 비율 86퍼센트">
+          <span class="meter__name">스펙 문서로 시작한 담당 티켓 · 4월 이후</span><b class="meter__val">86%</b>
+          <span class="meter__bar"><i></i></span>
+        </div>
+      </div>
+      <div class="widget__actions">
+        <a class="btn btn--coin" href="#overview">경력 보기</a>
+        <a class="btn btn--ghost" href="#contact">연락하기</a>
+      </div>
+      <p class="widget__foot"><span>딜리버드코리아 재직 중</span><span>다음 레벨까지 1개월</span></p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================
+     02 · 한눈에 보기
+     ============================================================ -->
+<section id="overview" class="slide" data-title="한눈에 보기">
+  <header class="slide__head"><b><i class="px">00</i>한눈에 보기</b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Overview</p>
+      <h2 class="title">커머스와 물류 사이에서, <em>손으로 하던 운영 업무</em>를<br>서비스와 API로 바꿔 왔습니다.</h2>
+    </div>
+    <div class="split split--fill reveal">
+      <ol class="stages" aria-label="경력">
+        <li class="is-now">
+          <i class="px stages__no">06</i>
+          <p class="stages__what"><b>㈜딜리버드코리아 · 백엔드 개발팀 매니저</b>크로스보더 커머스·물류 B2C 플랫폼, WMS, 사내 개발 포털</p>
+          <p class="stages__when"><i class="px">2023.10 — Now</i>3년 3개월 · 재직 중</p>
+        </li>
+        <li>
+          <i class="px stages__no">05</i>
+          <p class="stages__what"><b>㈜푸드엔 · 전산팀 대리</b>이커머스(웹·앱) 유지보수와 개발, 재고관리 앱 재구축</p>
+          <p class="stages__when"><i class="px">2023.02 — 2023.09</i>8개월</p>
+        </li>
+        <li>
+          <i class="px stages__no">04</i>
+          <p class="stages__what"><b>디몬 · 개발팀</b>comepass 키오스크 개발</p>
+          <p class="stages__when"><i class="px">2021.12 — 2022.06</i>7개월</p>
+        </li>
+        <li>
+          <i class="px stages__no">03</i>
+          <p class="stages__what"><b>로앤피플 · 개발팀 과장</b>법쇼 안드로이드·Flutter 앱, 홈페이지 리뉴얼</p>
+          <p class="stages__when"><i class="px">2021.03 — 2021.11</i>9개월</p>
+        </li>
+        <li>
+          <i class="px stages__no">02</i>
+          <p class="stages__what"><b>케이엘정보통신 부산지사 · 개발사업5부 대리</b>교육청·대학 통합 홈페이지 구축과 유지관리</p>
+          <p class="stages__when"><i class="px">2020.06 — 2021.03</i>10개월</p>
+        </li>
+        <li>
+          <i class="px stages__no">01</i>
+          <p class="stages__what"><b>유비텍 · 사원</b>구청·도청 홈페이지 개편과 유지보수</p>
+          <p class="stages__when"><i class="px">2017.08 — 2020.05</i>2년 10개월</p>
+        </li>
+      </ol>
+      <div class="stack stack--even">
+        <div class="card">
+          <span class="label">01 · Automation</span>
+          <h3>외부 RPA를 대체한 매입 자동화에서 주문 백엔드를 맡았습니다</h3>
+          <p>외부 업체 RPA를 자체 서비스로 교체한 프로젝트입니다. 배포 후 3주간 자동 매입 성공률 90.4%(목표 80%), 구매 리드타임 66% 단축.</p>
+        </div>
+        <div class="card">
+          <span class="label">02 · Warehouse</span>
+          <h3>레거시 어드민의 창고 업무를 WMS로 옮겼습니다</h3>
+          <p>인클루전과 고객 요청 사진 촬영을 WMS로 이관하고, 입고 검수·검품 단계와 재고 실사 고도화를 개발했습니다.</p>
+        </div>
+        <div class="card">
+          <span class="label">03 · Dev portal</span>
+          <h3>사내 개발 포털을 혼자 만들었습니다</h3>
+          <p>설계부터 백엔드, 프론트엔드까지 단독으로 구축했습니다. 레포 226개를 스캔한 서비스 관계 지도, 운영 DB 임시 권한 절차, MCP 도구 16개.</p>
+        </div>
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>90.4<small>%</small></b><span>자동 매입 성공률 (프로젝트)<br>배포 후 3주 · 목표 80%</span></div>
+      <div class="stat"><b>-66<small>%</small></b><span>구매 리드타임 (프로젝트)<br>외부 RPA → 자체 서비스</span></div>
+      <div class="stat"><b>-18<small>%</small></b><span>결제부터 입고까지<br>평균 18.7일 → 15.3일</span></div>
+      <div class="stat"><b>226<small>개</small></b><span>레포를 스캔해 만든<br>서비스 관계 지도</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     03 · 딜리버드코리아 — 장 표지
+     ============================================================ -->
+<section id="delivered" class="slide slide--stage" data-title="딜리버드코리아 · 2023.10 — 현재">
+  <header class="slide__head"><b><i class="px">Stage 06</i>㈜딜리버드코리아<span class="head-sub">2023.10 — 재직 중</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Stage 06 · 2023.10 — Now · 3Y 3M</p>
+      <h2 class="title">크로스보더 커머스·물류 서비스의<br><em>B2C 플랫폼, WMS, 사내 개발 포털</em>을 설계·개발·운영합니다.</h2>
+      <p class="row">
+        <span class="chip">백엔드 개발팀 · 매니저</span>
+        <span class="chip">근무지역 부산</span>
+        <a class="chip chip--link" href="https://www.delivered.co.kr" target="_blank" rel="noopener">delivered.co.kr ↗</a>
+      </p>
+      <p class="row">
+        <span class="tag">Java</span><span class="tag">Kotlin</span><span class="tag">Spring Boot</span><span class="tag">JSP</span><span class="tag">React</span><span class="tag">MySQL</span><span class="tag">MariaDB</span><span class="tag">AWS</span><span class="tag">Slack</span>
+      </p>
+    </div>
+    <nav class="quests reveal" aria-label="딜리버드코리아에서 한 일">
+      <a class="quest" href="#purchase">
+        <img class="quest__icon" src="assets/img/icon-cart.svg" alt="" width="16" height="16">
+        <i class="px quest__no">Quest 01</i>
+        <b>구매 자동화 · 외부 마켓 연동</b>
+        <span class="quest__sub">외부 RPA를 대체한 매입 자동화 · 주문 서비스 백엔드 담당</span>
+        <i class="px quest__when">2026.04 — 2026.07</i>
+      </a>
+      <a class="quest" href="#commerce">
+        <img class="quest__icon" src="assets/img/icon-bundle.svg" alt="" width="16" height="16">
+        <i class="px quest__no">Quest 02</i>
+        <b>커머스 백엔드</b>
+        <span class="quest__sub">묶음 주문 백엔드 전담 · 결제부터 입고까지 18% 단축</span>
+        <i class="px quest__when">2026.01 — 2026.05</i>
+      </a>
+      <a class="quest" href="#wms">
+        <img class="quest__icon" src="assets/img/icon-warehouse.svg" alt="" width="16" height="16">
+        <i class="px quest__no">Quest 03</i>
+        <b>창고관리시스템(WMS) 백엔드</b>
+        <span class="quest__sub">인클루전·사진 촬영 이관 · 입고 검수 신설 · 재고 실사</span>
+        <i class="px quest__when">2026.09 — 2026.12</i>
+      </a>
+      <a class="quest" href="#portal">
+        <img class="quest__icon" src="assets/img/icon-portal.svg" alt="" width="16" height="16">
+        <i class="px quest__no">Quest 04</i>
+        <b>사내 개발 포털 신규 구축</b>
+        <span class="quest__sub">단독 구축 · 레포 226개 관계 지도 · MCP 도구 16개</span>
+        <i class="px quest__when">2026.07 — 2026.12</i>
+      </a>
+      <a class="quest" href="#culture">
+        <img class="quest__icon" src="assets/img/icon-bell.svg" alt="" width="16" height="16">
+        <i class="px quest__no">Quest 05</i>
+        <b>개발 문화 · 자동화</b>
+        <span class="quest__sub">PR 슬랙 알림 20여 개 레포 · Docker Compose 전환</span>
+        <i class="px quest__when">2026.03 — 2026.12</i>
+      </a>
+      <a class="quest" href="#platform">
+        <img class="quest__icon" src="assets/img/icon-rocket.svg" alt="" width="16" height="16">
+        <i class="px quest__no">Quest 06</i>
+        <b>플랫폼(B2C) 전면 재구축</b>
+        <span class="quest__sub">고객·어드민 중심 재설계 · 토큰 인증 · Auth 서버 분리</span>
+        <i class="px quest__when">2024.02 — 2025.10</i>
+      </a>
+      <a class="quest" href="#ops">
+        <img class="quest__icon" src="assets/img/icon-truck.svg" alt="" width="16" height="16">
+        <i class="px quest__no">Side quest</i>
+        <b>운영 과제: 물류 · 결제</b>
+        <span class="quest__sub">운송사·세관 대응 · 쿠폰 도입 · 정산·환불 자동화</span>
+        <i class="px quest__when">2023.12 — 2025.12</i>
+      </a>
+      <a class="quest" href="#ops2">
+        <img class="quest__icon" src="assets/img/icon-coin.svg" alt="" width="16" height="16">
+        <i class="px quest__no">Side quest</i>
+        <b>운영 과제: 연동 · 마케팅</b>
+        <span class="quest__sub">번개장터·Shopify 연동 · 고객 등급·이벤트 · 메일링</span>
+        <i class="px quest__when">2023.10 — 2025.12</i>
+      </a>
+    </nav>
+  </div>
+</section>
+
+<!-- ============================================================
+     04 · QUEST 01 — 구매 자동화 · 외부 마켓 연동
+     ============================================================ -->
+<section id="purchase" class="slide" data-title="구매 자동화 · 외부 마켓 연동">
+  <header class="slide__head"><b><i class="px">Quest 01</i>구매 자동화 · 외부 마켓 연동<span class="head-sub">㈜딜리버드코리아</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Quest 01 · 2026.04 — 2026.07</p>
+      <h2 class="title">외부 업체 RPA를 자체 서비스로 바꾼 매입 자동화에서 <em>주문 서비스 백엔드</em>를 맡았습니다.</h2>
+      <p class="lead">프로젝트는 배포 후 3주간 자동 매입 성공률 90.4%(목표 80%)를 기록했고, 이후 다이소·위버스 등 4개 스토어로 넓혔습니다.</p>
+    </div>
+    <div class="split cols-7-5 split--fill reveal">
+      <div class="stack">
+        <div class="card card--pick">
+          <span class="label label--ko">주문 서비스 백엔드 · 맡은 범위</span>
+          <ol class="route">
+            <li>주문 발행</li><li>결과 콜백</li><li>상태 갱신</li><li>실패 알림</li><li>어드민 조회</li>
+          </ol>
+          <span class="label label--ko label--gap">프로젝트 결과</span>
+          <div class="kpis">
+            <div class="meter meter--goal" style="--v:90.4%;--goal:80%" role="img" aria-label="자동 매입 성공률 90.4퍼센트. 목표는 80퍼센트. 배포 후 3주간">
+              <span class="meter__name">자동 매입 성공률 · 배포 후 3주 · 목표 80%</span><b class="meter__val">90.4%</b>
+              <span class="meter__bar"><i></i></span>
+            </div>
+            <div class="kpi"><b>-66<small>%</small></b><span>구매 리드타임</span></div>
+            <div class="kpi"><b>4<small>개</small></b><span>스토어로 확대</span></div>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <div class="card">
+            <span class="label label--ko">구조 개선</span>
+            <h3>매입 요청 재설계</h3>
+            <p>매입 요청을 요청·상품·이력 구조로 다시 설계해 부분 성공과 처리 이력을 추적할 수 있게 했습니다.</p>
+          </div>
+          <div class="card">
+            <span class="label label--ko">여러 명 협업</span>
+            <h3>번개장터 글로벌 주문 연동</h3>
+            <p>결제 결과 전달, 서명 검증 웹훅, 재주문·재전송, 구매 확정을 맡았습니다.</p>
+          </div>
+          <div class="card">
+            <span class="label label--ko">파트너 API</span>
+            <h3>상품 등록·수정·삭제·재고</h3>
+            <p>최대 100건 일괄 등록, 건별 실패 응답, 토큰 인증을 적용했습니다.</p>
+          </div>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot__box">
+          <!-- 이미지 넣기: 파일을 assets/img/ 에 두고 아래 줄의 주석을 푼다. 넣으면 안내 글은 저절로 사라진다.
+          <img src="assets/img/purchase-admin.png" alt="자동 매입 요청과 처리 이력을 조회하는 어드민 화면">
+          -->
+          <div class="shot__ph"><img src="assets/img/icon-frame.svg" alt="" width="16" height="16"><b>자동 매입 어드민 화면</b><code>purchase-admin.png</code></div>
+        </div>
+        <figcaption>매입 요청과 처리 이력을 조회하는 어드민</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     05 · QUEST 02 — 커머스 백엔드
+     ============================================================ -->
+<section id="commerce" class="slide" data-title="커머스 백엔드">
+  <header class="slide__head"><b><i class="px">Quest 02</i>커머스 백엔드<span class="head-sub">㈜딜리버드코리아</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Quest 02 · 2026.01 — 2026.05</p>
+      <h2 class="title">자사 쇼핑몰에 묶음 주문을 적용해 <em>결제부터 입고까지 18%</em> 줄였습니다.</h2>
+    </div>
+    <div class="split cols-7-5 split--fill reveal">
+      <div class="card card--pick">
+        <span class="label label--ko">자사 쇼핑몰 묶음 주문 · 백엔드 전담</span>
+        <h3>결제부터 입고까지 걸리는 평균 일수</h3>
+        <div class="bars" role="img" aria-label="결제부터 입고까지 평균 일수. 적용 전 18.7일, 적용 후 15.3일, 18퍼센트 단축">
+          <div class="bars__row"><span class="bars__name">적용 전</span><span class="bars__track"><i style="width:100%"></i></span><b class="bars__val">18.7<small>일</small></b></div>
+          <div class="bars__row is-hit"><span class="bars__name">적용 후</span><span class="bars__track"><i style="width:81.8%"></i></span><b class="bars__val">15.3<small>일</small></b></div>
+        </div>
+        <div class="kpis kpis--2">
+          <div class="kpi"><b>-18<small>%</small></b><span>결제부터 입고까지</span></div>
+          <div class="kpi"><b>66<small>%</small></b><span>배포 후 3주간 상품 주문 중 번들 주문으로 전환</span></div>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot__box">
+          <!-- 이미지 넣기: 파일을 assets/img/ 에 두고 아래 줄의 주석을 푼다. 넣으면 안내 글은 저절로 사라진다.
+          <img src="assets/img/commerce-bundle.png" alt="자사 쇼핑몰의 묶음 주문 화면">
+          -->
+          <div class="shot__ph"><img src="assets/img/icon-frame.svg" alt="" width="16" height="16"><b>묶음 주문 화면</b><code>commerce-bundle.png</code></div>
+        </div>
+        <figcaption>자사 쇼핑몰 상품의 묶음 주문</figcaption>
+      </figure>
+    </div>
+    <div class="grid grid-4 reveal">
+      <div class="card">
+        <span class="label label--ko">여러 명 협업</span>
+        <h3>번들 주문 어드민 API</h3>
+        <p>번들 주문 기능에서 어드민 조회·저장 API를 맡았습니다. 출시 후 27일간 평균 주문 금액이 일반 주문의 2.3배였습니다.</p>
+      </div>
+      <div class="card">
+        <span class="label label--ko">동시성</span>
+        <h3>쿠폰 동시 발급 제어</h3>
+        <p>쿠폰 재다운로드 정책에 맞춰 유니크 제약을 제거하고 Redis 분산락으로 동시 발급을 제어했습니다.</p>
+      </div>
+      <div class="card">
+        <span class="label label--ko">결제 · 환율</span>
+        <h3>수수료·환율·기획전</h3>
+        <p>결제 수수료 계산·저장 로직, 관세청 환율 수집 스케줄러, 기획전 조회 API를 개발했습니다.</p>
+      </div>
+      <div class="card">
+        <span class="label label--ko">검색</span>
+        <h3>스토어 횡단 검색</h3>
+        <p>번개장터, DK Shop, RPA 스토어를 한 번에 찾는 횡단 검색 기능을 추가했습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     06 · QUEST 03 — 창고관리시스템(WMS) 백엔드
+     ============================================================ -->
+<section id="wms" class="slide" data-title="창고관리시스템(WMS) 백엔드">
+  <header class="slide__head"><b><i class="px">Quest 03</i>창고관리시스템(WMS) 백엔드<span class="head-sub">㈜딜리버드코리아</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Quest 03 · 2026.09 — 2026.12</p>
+      <h2 class="title">레거시 어드민에 있던 창고 업무를 <em>WMS로 옮기고</em>, 입고 검수·검품 단계를 새로 만들었습니다.</h2>
+    </div>
+    <div class="split cols-7-5 split--fill reveal">
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="label label--ko">레거시 어드민 → WMS 이관</span>
+          <h3>인클루전</h3>
+          <p>상품에서 고객이 원하는 구성품만 남기는 작업입니다. 아래 흐름을 API로 구현했습니다.</p>
+          <ol class="route route--sm"><li>대상 선별</li><li>스캔</li><li>완료</li><li>CS 요청</li><li>취소</li></ol>
+        </div>
+        <div class="card">
+          <span class="label label--ko">레거시 어드민 → WMS 이관</span>
+          <h3>고객 요청 사진 촬영</h3>
+          <p>고객이 요청한 사진을 찍는 업무를 WMS로 옮기고 주변 기능을 연결했습니다.</p>
+          <p class="row"><span class="tag">S3 업로드</span><span class="tag">촬영비 반영</span><span class="tag">이메일·푸시 알림</span></p>
+        </div>
+        <div class="card">
+          <span class="label label--ko">단계 신설</span>
+          <h3>입고 검수·검품</h3>
+          <p>입고 검수·검품 단계를 새로 만들고, API와 메시지 큐 연동을 개발했습니다.</p>
+          <ol class="route route--sm"><li>주문 찾기</li><li>라벨 발번</li><li>검품</li><li>입고 확정</li></ol>
+        </div>
+        <div class="card card--pick">
+          <span class="label label--ko">단독 개발</span>
+          <h3>재고 실사 고도화</h3>
+          <p>재고 실사에 네 가지 기능을 추가했습니다.</p>
+          <p class="row"><span class="tag">일일 실사</span><span class="tag">오류 재실사</span><span class="tag">회차 기록</span><span class="tag">최종 확정</span></p>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot__box">
+          <!-- 이미지 넣기: 파일을 assets/img/ 에 두고 아래 줄의 주석을 푼다. 넣으면 안내 글은 저절로 사라진다.
+          <img src="assets/img/wms-screen.png" alt="WMS의 입고 검수 또는 재고 실사 화면">
+          -->
+          <div class="shot__ph"><img src="assets/img/icon-frame.svg" alt="" width="16" height="16"><b>WMS 작업 화면</b><code>wms-screen.png</code></div>
+        </div>
+        <figcaption>입고 검수·검품 또는 재고 실사 화면</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     07 · QUEST 04 — 사내 개발 포털 신규 구축
+     ============================================================ -->
+<section id="portal" class="slide" data-title="사내 개발 포털 신규 구축">
+  <header class="slide__head"><b><i class="px">Quest 04</i>사내 개발 포털 신규 구축<span class="head-sub">㈜딜리버드코리아</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Quest 04 · 2026.07 — 2026.12 · Solo</p>
+      <h2 class="title">서비스 상태부터 운영 DB 권한까지, <em>혼자 만든 포털 한곳</em>에 모았습니다.</h2>
+      <p class="lead">설계부터 백엔드, 프론트엔드까지 단독으로 구축했습니다.</p>
+    </div>
+    <div class="split cols-7-5 split--fill reveal">
+      <div class="stack stack--rows">
+        <div class="stats stats--3">
+          <div class="stat"><b>226<small>개</small></b><span>레포를 스캔한<br>서비스 관계 지도</span></div>
+          <div class="stat"><b>30<small>초</small></b><span>주기로 도는<br>서버 상태 점검</span></div>
+          <div class="stat"><b>16<small>개</small></b><span>AI 도구용<br>MCP 도구</span></div>
+        </div>
+        <div class="card card--row">
+          <span class="label label--ko">운영</span>
+          <div>
+            <h3>서비스 운영 정보를 한곳에</h3>
+            <p>서비스 목록, 30초 주기 서버 상태 점검, 서버 재시작, 배포 이력을 한곳에 통합했습니다.</p>
+          </div>
+        </div>
+        <div class="card card--row">
+          <span class="label label--ko">분석</span>
+          <div>
+            <h3>서비스 관계 지도</h3>
+            <p>사내 레포 226개를 스캔해 HTTP·메시지 큐·DB 연결을 계산합니다.</p>
+          </div>
+        </div>
+        <div class="card card--row">
+          <span class="label label--ko">권한</span>
+          <div>
+            <h3>운영 DB 임시 권한</h3>
+            <p>신청·승인·회수 절차를 시스템으로 옮겼습니다. 만료되면 자동 회수되는 SQL을 생성하고, 승인 이력과 실제 권한을 대조합니다.</p>
+            <ol class="route route--sm"><li>신청</li><li>승인</li><li>만료</li><li>자동 회수</li></ol>
+          </div>
+        </div>
+        <div class="card card--row">
+          <span class="label label--ko">요청 · AI</span>
+          <div>
+            <h3>개발 요청 접수와 MCP 도구</h3>
+            <p>전사 개발 요청 접수 기능과, AI 도구에서 요청을 조회·등록하는 MCP 도구 16개를 개발했습니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <figure class="shot" style="--ar: 2 / 1">
+          <div class="shot__box">
+            <!-- 이미지 넣기: 파일을 assets/img/ 에 두고 아래 줄의 주석을 푼다. 넣으면 안내 글은 저절로 사라진다.
+            <img src="assets/img/portal-map.png" alt="사내 레포를 스캔해 그린 서비스 관계 지도">
+            -->
+            <div class="shot__ph"><img src="assets/img/icon-frame.svg" alt="" width="16" height="16"><b>서비스 관계 지도</b><code>portal-map.png</code></div>
+          </div>
+          <figcaption>HTTP·메시지 큐·DB 연결을 그린 관계 지도</figcaption>
+        </figure>
+        <figure class="shot" style="--ar: 2 / 1">
+          <div class="shot__box">
+            <!-- 이미지 넣기: 파일을 assets/img/ 에 두고 아래 줄의 주석을 푼다. 넣으면 안내 글은 저절로 사라진다.
+            <img src="assets/img/portal-home.png" alt="서비스 목록과 서버 상태를 보여 주는 개발 포털 화면">
+            -->
+            <div class="shot__ph"><img src="assets/img/icon-frame.svg" alt="" width="16" height="16"><b>개발 포털 화면</b><code>portal-home.png</code></div>
+          </div>
+          <figcaption>서비스 목록과 서버 상태, 배포 이력</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     08 · QUEST 05 — 개발 문화 · 자동화
+     ============================================================ -->
+<section id="culture" class="slide" data-title="개발 문화 · 자동화">
+  <header class="slide__head"><b><i class="px">Quest 05</i>개발 문화 · 자동화<span class="head-sub">㈜딜리버드코리아</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Quest 05 · 2026.03 — 2026.12</p>
+      <h2 class="title">리뷰 알림과 테스트 서버 배포를 <em>여러 레포에 같은 방식으로</em> 적용하고, 스펙 문서로 AI와 일합니다.</h2>
+    </div>
+    <div class="split cols-7-5 split--fill reveal">
+      <div class="stack stack--even">
+        <div class="card card--num">
+          <b class="num">20<small>여 개 레포에 적용</small></b>
+          <div>
+            <h3>PR 슬랙 알림</h3>
+            <p>승인 현황·재승인 요청·리마인드 알림을 만들어 20여 개 레포에 적용하고, 공용 GitHub Actions 워크플로로 통합했습니다.</p>
+          </div>
+        </div>
+        <div class="card card--num">
+          <b class="num">7<small>개 이상 레포 전환</small></b>
+          <div>
+            <h3>테스트 서버 배포 전환</h3>
+            <p>테스트 서버 배포를 pm2에서 Docker Compose로 바꿨습니다.</p>
+          </div>
+        </div>
+        <div class="card card--num">
+          <b class="num">86%<small>담당 코드 티켓</small></b>
+          <div>
+            <h3>스펙 문서를 먼저 쓰고 AI와 구현</h3>
+            <p>4월부터 적용했습니다. 이후 담당한 코드 티켓의 86%를 이 방식으로 진행했습니다.</p>
+          </div>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot__box">
+          <!-- 이미지 넣기: 파일을 assets/img/ 에 두고 아래 줄의 주석을 푼다. 넣으면 안내 글은 저절로 사라진다.
+          <img src="assets/img/culture-pr-slack.png" alt="PR 승인 현황과 리마인드를 알려 주는 슬랙 메시지">
+          -->
+          <div class="shot__ph"><img src="assets/img/icon-frame.svg" alt="" width="16" height="16"><b>PR 슬랙 알림 캡처</b><code>culture-pr-slack.png</code></div>
+        </div>
+        <figcaption>승인 현황·재승인 요청·리마인드 알림</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     09 · QUEST 06 — DeliveredKorea 플랫폼(B2C) 전면 재구축
+     ============================================================ -->
+<section id="platform" class="slide" data-title="플랫폼(B2C) 전면 재구축">
+  <header class="slide__head"><b><i class="px">Quest 06</i>플랫폼(B2C) 전면 재구축 및 신규 런칭<span class="head-sub">㈜딜리버드코리아</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Quest 06 · 2024.02 — 2025.10</p>
+      <h2 class="title">기존 DeliveredKorea 플랫폼을 <em>고객·어드민 중심으로 다시 설계</em>해 새로 런칭했습니다.</h2>
+      <p class="lead">운영 과제와 병행하면서 진행했습니다.</p>
+    </div>
+    <div class="split cols-7-5 split--fill reveal">
+      <div class="stack">
+        <div class="card card--pick">
+          <span class="label label--ko">통합 구축</span>
+          <h3>고객이 쓰는 핵심 기능을 한 플랫폼으로</h3>
+          <p class="row"><span class="tag tag--coin">구매대행</span><span class="tag tag--coin">배송대행</span><span class="tag tag--coin">포인트</span><span class="tag tag--coin">로그인</span><span class="tag tag--coin">카트</span><span class="tag tag--coin">결제</span></p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <span class="label label--ko">인증</span>
+            <h3>세션에서 토큰 인증으로</h3>
+            <p>세션 방식을 토큰 인증으로 전환하고 Auth 서버를 분리했습니다.</p>
+          </div>
+          <div class="card">
+            <span class="label label--ko">API 기반</span>
+            <h3>문서와 예외 처리</h3>
+            <p>Swagger를 적용하고 글로벌 예외 처리를 넣었습니다.</p>
+          </div>
+        </div>
+        <div class="card">
+          <span class="label label--ko">운영</span>
+          <h3>에러 Slack 알림 연동</h3>
+          <p>에러가 나면 Slack으로 알림이 가도록 연동했습니다.</p>
+        </div>
+      </div>
+      <figure class="shot">
+        <div class="shot__box">
+          <!-- 이미지 넣기: 파일을 assets/img/ 에 두고 아래 줄의 주석을 푼다. 넣으면 안내 글은 저절로 사라진다.
+          <img src="assets/img/platform-home.png" alt="새로 런칭한 DeliveredKorea 플랫폼 화면">
+          -->
+          <div class="shot__ph"><img src="assets/img/icon-frame.svg" alt="" width="16" height="16"><b>DeliveredKorea 서비스 화면</b><code>platform-home.png</code></div>
+        </div>
+        <figcaption>새로 런칭한 고객 화면 또는 어드민</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     10 · 운영 과제: 물류 · 결제
+     ============================================================ -->
+<section id="ops" class="slide" data-title="운영 과제: 물류 · 결제">
+  <header class="slide__head"><b><i class="px">Side quest</i>운영 과제: 물류 · 결제<span class="head-sub">㈜딜리버드코리아</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Side quests · 2023.12 — 2025.12</p>
+      <h2 class="title">플랫폼을 운영하면서 <em>운송사·세관·결제 정책이 바뀔 때마다</em> 대응했습니다.</h2>
+    </div>
+    <div class="split cols-7-5 reveal" style="align-items:stretch">
+      <div class="card">
+        <span class="label">2023.12 — 2025.12</span>
+        <h3>물류 · 운송사 · 세관 대응</h3>
+        <div class="tiles">
+          <div class="tile">
+            <b>입고 · 영상 기록</b>
+            <p>어드민 입고 페이지에 물류 영상 기록 서비스(Realpacking)를 연동하고 영상 관리 메뉴를 새로 추가</p>
+          </div>
+          <div class="tile">
+            <b>배송 라벨 · 배송조회</b>
+            <ul class="bullets">
+              <li>라벨 자동 생성 후 주소 변경 기능 개발, 배송라벨 자동화 처리로 운영 리소스 절감</li>
+              <li>고객 배송조회 기능 구현으로 운영 문의 감소 및 UX 개선</li>
+              <li>배송 시 고객 옵션 요청 서비스 고도화</li>
+            </ul>
+          </div>
+          <div class="tile">
+            <b>운송사</b>
+            <ul class="bullets">
+              <li>DHL 운송사 확장</li>
+              <li>FEDEX 운송비 조건 변경에 따른 zone 및 추가 요금 변경</li>
+            </ul>
+          </div>
+          <div class="tile">
+            <b>세관</b>
+            <ul class="bullets">
+              <li>TAX ID 필수 국가 변경에 따른 관세 리스크 대응</li>
+              <li>메르카리/로토스 원산지 및 세관 신고 금액 대응</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="label">2024.12 — 2025.09</span>
+        <h3>결제 · 정산 · 쿠폰</h3>
+        <div class="tiles">
+          <div class="tile">
+            <b>쿠폰 · 정산</b>
+            <p>쿠폰 시스템 설계 및 도입, 정산·환불 프로세스 운영 자동화</p>
+          </div>
+          <div class="tile">
+            <b>Handling Fee</b>
+            <p>구매대행 Handling Fee 정책 세분화 (단가/등급별 처리)</p>
+          </div>
+          <div class="tile">
+            <b>관세 선불/후불</b>
+            <p>미국향 배송비 결제 단계에 관세 선불/후불 결제 기능 추가 (관세 리스크로 인한 구매 전환율 하락 방지)</p>
+          </div>
+          <div class="tile">
+            <b>포인트</b>
+            <p>포인트 자동 소멸 로직 구현으로 마케팅 비용 절감</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     11 · 운영 과제: 연동 · 마케팅 · 초기 과제
+     ============================================================ -->
+<section id="ops2" class="slide" data-title="운영 과제: 연동 · 마케팅">
+  <header class="slide__head"><b><i class="px">Side quest</i>운영 과제: 연동 · 마케팅<span class="head-sub">㈜딜리버드코리아</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Side quests · 2023.10 — 2025.12</p>
+      <h2 class="title">입사 직후 Inclusion과 메일링으로 시작해, <em>외부 마켓 연동과 마케팅 기능</em>으로 넓혔습니다.</h2>
+    </div>
+    <div class="grid grid-2 reveal">
+      <div class="card">
+        <span class="label">2025.03 — 2025.12</span>
+        <h3>외부 마켓 · 스토어 연동</h3>
+        <ul class="bullets">
+          <li>기존 번개장터 API를 OPEN API로 교체</li>
+          <li>Shopify 기반 DK Shop 상품 연동 및 노출</li>
+          <li>RPA 활용 신규 스토어 4곳 추가</li>
+          <li>인바이즈 프로그램을 통한 스토어 자동결제 추가</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="label">2025.06 — 2025.11</span>
+        <h3>마케팅 · SEO · 어드민</h3>
+        <ul class="bullets">
+          <li>고객 등급 조건 정의 및 관리 기능 구현</li>
+          <li>마케팅 이벤트 생성, 노출, 관리 기능 개발</li>
+          <li>검색엔진 최적화를 위한 메타데이터 및 콘텐츠 구조 개선, 페이지 로딩 속도 개선</li>
+          <li>관리자 페이지 리스트 조회 성능 개선</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="label">2023.10 — 2023.12</span>
+        <h3>Inclusion 서비스 개발</h3>
+        <ul class="bullets">
+          <li>고객 페이지: 배송대행 Inclusion 서비스 신규 개발</li>
+          <li>어드민 페이지: Inclusion 메뉴 추가 및 물류(WMS) 시스템 연동</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="label">2023.11</span>
+        <h3>AWS SQS 기반 메일링 시스템 구축</h3>
+        <ul class="bullets">
+          <li>AWS SQS 기반 비동기 메일 발송 시스템 개발 및 운영 자동화</li>
+          <li>NotificationType 기반 템플릿 처리 및 Slack 알림 연동</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     12 · 이전 경력: 서비스 · 앱 (2021.03 — 2023.09)
+     ============================================================ -->
+<section id="apps" class="slide" data-title="이전 경력: 서비스 · 앱">
+  <header class="slide__head"><b><i class="px">Stage 03 — 05</i>이전 경력: 서비스 · 앱<span class="head-sub">2021.03 — 2023.09</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Stage 03 — 05 · 2021.03 — 2023.09</p>
+      <h2 class="title">이커머스, 키오스크, 법률 서비스를 <em>웹·안드로이드·Flutter</em>로 만들었습니다.</h2>
+    </div>
+    <div class="split split--even reveal" style="align-items:start">
+      <div class="stack">
+        <article class="card co">
+          <header class="co__head">
+            <img class="co__icon" src="assets/img/icon-cart.svg" alt="" width="16" height="16">
+            <div>
+              <span class="label">Stage 05 · 2023.02 — 2023.09</span>
+              <h3>㈜푸드엔 <small>전산팀 · 대리 · 8개월 · 부산</small></h3>
+            </div>
+          </header>
+          <div class="job">
+            <h4>푸드엔 이커머스(웹, 앱) 유지보수 및 개발 <i>2023.02 ~ 2023.09</i></h4>
+            <p>매장별 행사 전단 노출 기능 추가, 쿠폰 기능 추가 등</p>
+            <p class="row"><span class="tag">PHP</span><span class="tag">MariaDB</span><span class="tag">Android Studio</span><span class="tag">Java</span>
+              <a class="tag tag--link" href="https://www.fooden.com" target="_blank" rel="noopener">fooden.com ↗</a>
+              <a class="tag tag--link" href="https://www.fooden.com/shop/leaflet.php" target="_blank" rel="noopener">행사 전단 ↗</a>
+              <a class="tag tag--link" href="https://play.google.com/store/apps/details?id=com.ezgeo.fooden.mobile&amp;hl=ko" target="_blank" rel="noopener">Play 스토어 ↗</a></p>
+          </div>
+          <div class="job">
+            <h4>재고관리 앱 재구축 (안드로이드 → 웹앱) <i>2023.08 ~ 2023.09</i></h4>
+            <p class="row"><span class="tag">PHP</span><span class="tag">MariaDB</span><span class="tag">Android Studio</span><span class="tag">Java</span></p>
+          </div>
+          <div class="job">
+            <h4>넷오피스 유지보수 및 개발 <i>2023.02 ~ 2023.09</i></h4>
+            <p class="row"><span class="tag">PHP</span><span class="tag">Java</span><span class="tag">MariaDB</span></p>
+          </div>
+        </article>
+        <article class="card co">
+          <header class="co__head">
+            <img class="co__icon" src="assets/img/icon-phone.svg" alt="" width="16" height="16">
+            <div>
+              <span class="label">Stage 04 · 2021.12 — 2022.06</span>
+              <h3>디몬 <small>개발팀 · 사원/팀원 · 7개월 · 부산</small></h3>
+            </div>
+          </header>
+          <div class="job">
+            <h4>comepass 키오스크 개발 <i>2021.12 ~ 2023.01</i></h4>
+            <p class="row"><span class="tag">Android Studio</span><span class="tag">Kotlin</span><span class="tag">PHP</span><span class="tag">MariaDB</span>
+              <a class="tag tag--link" href="https://comepass.co.kr" target="_blank" rel="noopener">comepass.co.kr ↗</a></p>
+          </div>
+        </article>
+      </div>
+      <article class="card co">
+        <header class="co__head">
+          <img class="co__icon" src="assets/img/icon-phone.svg" alt="" width="16" height="16">
+          <div>
+            <span class="label">Stage 03 · 2021.03 — 2021.11</span>
+            <h3>로앤피플 <small>개발팀 · 과장 · 9개월 · 부산 · 퇴사 사유 경영 악화</small></h3>
+          </div>
+        </header>
+        <div class="job">
+          <h4>법쇼 안드로이드 앱(전문가용, 고객용) 개선 및 유지보수 <i>2021.03 ~ 2021.11</i></h4>
+          <ul class="bullets">
+            <li><b>전문가용</b> 상담&amp;계약 서비스 추가. 포인트, 프리미엄구매, 네임카드, 민원서류대행 서비스와 결제 기능 추가</li>
+            <li><b>고객용</b> 회원가입 추천코드 추가, 카카오 이벤트 공유하기 기능 추가</li>
+          </ul>
+          <p class="row"><span class="tag">Android Studio</span><span class="tag">Kotlin</span><span class="tag">Spring Boot</span><span class="tag">JPA</span><span class="tag">MariaDB</span>
+            <a class="tag tag--link" href="https://play.google.com/store/apps/details?id=kr.co.lawshop" target="_blank" rel="noopener">전문가용 ↗</a>
+            <a class="tag tag--link" href="https://play.google.com/store/apps/details?id=kr.co.lawshop.client" target="_blank" rel="noopener">고객용 ↗</a></p>
+        </div>
+        <div class="job">
+          <h4>메인(전문가, 고객) 및 전문가 관리 홈페이지 리뉴얼 <i>2021.03 ~ 2021.04</i></h4>
+          <p class="row"><span class="tag">React</span><span class="tag">Spring Boot</span><span class="tag">JPA</span><span class="tag">MariaDB</span>
+            <a class="tag tag--link" href="http://lawshop.kr/" target="_blank" rel="noopener">lawshop.kr ↗</a></p>
+        </div>
+        <div class="job">
+          <h4>법쇼 라이더 앱 개발 <i>2021.05</i></h4>
+          <p>전문가용 앱의 민원서류대행과 연결되는 라이더 앱</p>
+          <p class="row"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Spring Boot</span><span class="tag">JPA</span><span class="tag">MariaDB</span>
+            <a class="tag tag--link" href="https://play.google.com/store/apps/details?id=kr.co.lawshop.rider.app" target="_blank" rel="noopener">Play 스토어 ↗</a></p>
+        </div>
+        <div class="job">
+          <h4>법쇼 고객용 앱 리뉴얼 (안드로이드 → Flutter) <i>2021.06 ~ 2021.11</i></h4>
+          <p class="row"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Spring Boot</span><span class="tag">JPA</span><span class="tag">MariaDB</span></p>
+        </div>
+        <div class="job">
+          <h4>마이펫(Maipet) MVP 프로젝트 개발 <i>2021.09 ~ 2021.10</i></h4>
+          <p class="row"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Spring Boot</span><span class="tag">JPA</span><span class="tag">MariaDB</span></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     13 · 이전 경력: 공공기관 웹사이트 (2017.08 — 2021.03)
+     ============================================================ -->
+<section id="public" class="slide" data-title="이전 경력: 공공기관 웹사이트">
+  <header class="slide__head"><b><i class="px">Stage 01 — 02</i>이전 경력: 공공기관 웹사이트<span class="head-sub">2017.08 — 2021.03</span></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Stage 01 — 02 · 2017.08 — 2021.03</p>
+      <h2 class="title"><em>공공기관 웹사이트 사업 12건</em>에 개발·유지보수로 참여했습니다.</h2>
+      <p class="row"><span class="tag">CMS 솔루션</span><span class="tag">eGovFramework</span><span class="tag">Java</span><span class="tag">JSP</span><span class="tag tag--coin">Oracle</span><span class="tag tag--coin">Tibero</span><span class="tag tag--coin">MySQL</span><span class="tag tag--coin">MSSQL</span></p>
+    </div>
+    <div class="split cols-7-5 reveal" style="align-items:start">
+      <article class="card co">
+        <header class="co__head">
+          <img class="co__icon" src="assets/img/icon-gov.svg" alt="" width="16" height="16">
+          <div>
+            <span class="label">Stage 01 · 2017.08 — 2020.05</span>
+            <h3>유비텍 <small>사원 · 2년 10개월 · 부산</small></h3>
+          </div>
+        </header>
+        <ol class="dex">
+          <li><p class="dex__what"><b>동구청 홈페이지 전면 개편 사업</b>개편 개발(2017.04.24 ~ 2017.10.31) 및 유지보수</p>
+            <p class="dex__meta"><i class="px">2017.04 — 2020.05</i><span class="tag">MySQL</span><a class="tag tag--link" href="http://www.bsdonggu.go.kr/index.donggu" target="_blank" rel="noopener" aria-label="동구청 홈페이지 전면 개편 사업 사이트 열기">사이트 ↗</a></p></li>
+          <li><p class="dex__what"><b>경상남도 웹사이트 통합 개편 및 고도화사업</b>개편 개발(2017.06.16 ~ 2018.01.22) 및 유지보수, 경남공감 사이트 작업</p>
+            <p class="dex__meta"><i class="px">2017.06 — 2020.05</i><span class="tag">Tibero</span><span class="tag">MSSQL</span><a class="tag tag--link" href="http://www.gyeongnam.go.kr/index.gyeong" target="_blank" rel="noopener" aria-label="경상남도 웹사이트 통합 개편 및 고도화사업 사이트 열기">사이트 ↗</a><a class="tag tag--link" href="http://www.gyeongnam.go.kr/gonggam/index.gyeong" target="_blank" rel="noopener" aria-label="경상남도 웹사이트 통합 개편 및 고도화사업 경남공감 사이트 열기">경남공감 ↗</a></p></li>
+          <li><p class="dex__what"><b>남구청 동 주민센터 홈페이지 구축</b>구축 및 데이터 이관</p>
+            <p class="dex__meta"><i class="px">2017.10 — 2017.12</i><span class="tag">Oracle</span><a class="tag tag--link" href="http://www.bsnamgu.go.kr" target="_blank" rel="noopener" aria-label="남구청 동 주민센터 홈페이지 구축 사이트 열기">사이트 ↗</a></p></li>
+          <li><p class="dex__what"><b>해운대구 홈페이지 전면개편 사업</b>전면개편 개발(2018.04.25 ~ 2019.12.21) 및 유지보수</p>
+            <p class="dex__meta"><i class="px">2018.04 — 2020.05</i><span class="tag">MySQL</span><a class="tag tag--link" href="http://www.haeundae.go.kr/index.do" target="_blank" rel="noopener" aria-label="해운대구 홈페이지 전면개편 사업 사이트 열기">사이트 ↗</a></p></li>
+          <li><p class="dex__what"><b>경상남도 웹사이트 통합 개편 및 고도화 2단계사업</b>경남관광길잡이 사이트 개발(2018.05.29 ~ 2018.12.25) 및 유지보수(2018.12.25 ~ 2019.12.24)</p>
+            <p class="dex__meta"><i class="px">2018.05 — 2019.12</i><span class="tag">Tibero</span><a class="tag tag--link" href="http://tour.gyeongnam.go.kr/index.gyeong" target="_blank" rel="noopener" aria-label="경상남도 웹사이트 통합 개편 및 고도화 2단계사업 사이트 열기">사이트 ↗</a></p></li>
+          <li><p class="dex__what"><b>남구 대표 홈페이지 개편 사업</b>개편 개발(2018.06.11 ~ 2018.08.09) 및 유지보수</p>
+            <p class="dex__meta"><i class="px">2018.06 — 2020.05</i><span class="tag">Oracle</span><a class="tag tag--link" href="http://www.bsnamgu.go.kr" target="_blank" rel="noopener" aria-label="남구 대표 홈페이지 개편 사업 사이트 열기">사이트 ↗</a></p></li>
+          <li><p class="dex__what"><b>부산항보안공사 홈페이지 전면 개편</b>개편 용역 개발 지원(2018.08.22 ~ 2019.01.19). 조직도 연계 고객의 소리 게시판 개발, 대표 메인페이지 작업 등</p>
+            <p class="dex__meta"><i class="px">2018.08 — 2019.01</i><span class="tag">MySQL</span><a class="tag tag--link" href="https://www.bpsc.co.kr/index.do" target="_blank" rel="noopener" aria-label="부산항보안공사 홈페이지 전면 개편 사이트 열기">사이트 ↗</a></p></li>
+          <li><p class="dex__what"><b>남구청 대표 홈페이지 및 남구 미디어 사이트 개편</b>개편 개발(2019.05.20 ~ 2019.06.23)</p>
+            <p class="dex__meta"><i class="px">2019.05 — 2019.06</i><span class="tag">Oracle</span><a class="tag tag--link" href="http://www.bsnamgu.go.kr" target="_blank" rel="noopener" aria-label="남구청 대표 홈페이지 및 남구 미디어 사이트 개편 사이트 열기">사이트 ↗</a><a class="tag tag--link" href="https://www.bsnamgu.go.kr/media/index.namgu" target="_blank" rel="noopener" aria-label="남구청 대표 홈페이지 및 남구 미디어 사이트 개편 남구 미디어 사이트 열기">미디어 ↗</a></p></li>
+          <li><p class="dex__what"><b>부산교육 소식지 웹진 제작 발간</b>웹진 개발(2019.09 ~ 2019.12) 및 유지보수</p>
+            <p class="dex__meta"><i class="px">2019.09 — 2020.05</i><span class="tag">Tibero</span><a class="tag tag--link" href="http://www.pen.go.kr/with/index.pen" target="_blank" rel="noopener" aria-label="부산교육 소식지 웹진 제작 발간 사이트 열기">사이트 ↗</a></p></li>
+        </ol>
+      </article>
+      <div class="stack">
+        <article class="card co">
+          <header class="co__head">
+            <img class="co__icon" src="assets/img/icon-gov.svg" alt="" width="16" height="16">
+            <div>
+              <span class="label">Stage 02 · 2020.06 — 2021.03</span>
+              <h3>케이엘정보통신 부산지사 <small>개발사업5부 · 대리 · 10개월 · 부산</small></h3>
+            </div>
+          </header>
+          <ol class="dex dex--stack">
+            <li><p class="dex__what"><b>경남교육청 본청 통합홈페이지 유지관리 용역</b>본청 통합홈페이지 유지보수</p>
+              <p class="dex__meta"><i class="px">2020.06</i><span class="tag">Oracle</span><a class="tag tag--link" href="http://www.gne.go.kr/index.gne" target="_blank" rel="noopener" aria-label="경남교육청 본청 통합홈페이지 유지관리 용역 사이트 열기">사이트 ↗</a></p></li>
+            <li><p class="dex__what"><b>부산광역시교육청 교육행정기관 통합 홈페이지 및 통합예약시스템 구축 사업</b>통합 홈페이지와 통합예약시스템 개발 (총 45개 사이트)</p>
+              <p class="dex__meta"><i class="px">2020.06 — 2021.03</i><span class="tag">Tibero</span><a class="tag tag--link" href="https://home.pen.go.kr/seobu/main.do" target="_blank" rel="noopener" aria-label="부산광역시교육청 교육행정기관 통합 홈페이지 및 통합예약시스템 구축 사업 사이트 열기">사이트 ↗</a></p></li>
+            <li><p class="dex__what"><b>창원대학교 포탈 홈페이지 고도화</b>포탈 홈페이지 고도화 개발</p>
+              <p class="dex__meta"><i class="px">2021.01 — 2021.03</i><span class="tag">Oracle</span><a class="tag tag--link" href="http://www.changwon.ac.kr/portal/main.do" target="_blank" rel="noopener" aria-label="창원대학교 포탈 홈페이지 고도화 사이트 열기">사이트 ↗</a></p></li>
+          </ol>
+        </article>
+        <div class="stats stats--2">
+          <div class="stat"><b>12<small>건</small></b><span>공공기관 웹사이트 사업<br>유비텍 9 · 케이엘정보통신 3</span></div>
+          <div class="stat"><b>45<small>개</small></b><span>사이트<br>부산광역시교육청 통합 홈페이지</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     14 · 기술 · 사이드 프로젝트
+     ============================================================ -->
+<section id="skills" class="slide" data-title="기술 · 사이드 프로젝트">
+  <header class="slide__head"><b><i class="px">Inventory</i>기술 · 사이드 프로젝트</b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="title-block reveal">
+      <p class="kicker">Inventory</p>
+      <h2 class="title">써 온 기술과 <em>사이드 프로젝트</em></h2>
+    </div>
+    <div class="split split--even reveal" style="align-items:start">
+      <div class="card">
+        <span class="label">Skills</span>
+        <div class="skill-rows">
+          <div><b>Language</b><p class="row"><span class="tag">Java</span><span class="tag">Kotlin</span><span class="tag">PHP</span><span class="tag">Dart</span></p></div>
+          <div><b>Backend</b><p class="row"><span class="tag">Spring Boot</span><span class="tag">JPA</span><span class="tag">JSP</span><span class="tag">eGovFramework</span></p></div>
+          <div><b>Data</b><p class="row"><span class="tag">MySQL</span><span class="tag">MariaDB</span><span class="tag">Oracle</span><span class="tag">Tibero</span><span class="tag">MSSQL</span><span class="tag">Redis</span></p></div>
+          <div><b>Infra</b><p class="row"><span class="tag">AWS S3</span><span class="tag">AWS SQS</span><span class="tag">Docker Compose</span><span class="tag">GitHub Actions</span></p></div>
+          <div><b>Web · App</b><p class="row"><span class="tag">React</span><span class="tag">Android</span><span class="tag">Flutter</span></p></div>
+          <div><b>Tools · AI</b><p class="row"><span class="tag">Slack 알림 연동</span><span class="tag">Swagger</span><span class="tag">MCP 도구 개발</span><span class="tag">스펙 문서 기반 AI 구현</span></p></div>
+        </div>
+      </div>
+      <div class="card card--pick">
+        <span class="label">Side project</span>
+        <div class="side">
+          <div class="side__text">
+            <h3>Token Pet</h3>
+            <p>Claude Code를 쓰는 만큼 자라는 데스크톱 펫입니다. Claude가 답하면서 쓴 출력 토큰이 코인이 되고, 그 코인으로 펫에게 밥을 주고 꾸밉니다. 서버와 계정 없이 기록은 내 맥의 파일 하나에만 저장합니다.</p>
+            <p class="row"><span class="tag">Claude Code 플러그인</span><span class="tag">macOS</span>
+              <a class="tag tag--link" href="https://jara102.tistory.com/100" target="_blank" rel="noopener">소개 글 ↗</a>
+              <a class="tag tag--link" href="https://github.com/ara-zo/token-pet" target="_blank" rel="noopener">GitHub ↗</a></p>
+            <p class="note">이 포트폴리오의 색과 화면 구성은 Token Pet에서 가져왔습니다.</p>
+          </div>
+          <figure class="shot" style="--ar: 3 / 4">
+            <div class="shot__box">
+              <!-- 이미지 넣기: 파일을 assets/img/ 에 두고 아래 줄의 주석을 푼다. 넣으면 안내 글은 저절로 사라진다.
+              <img src="assets/img/token-pet.png" alt="Token Pet 위젯: 펫과 배고픔·기분 막대, 밥 주기 버튼">
+              -->
+              <div class="shot__ph"><img src="assets/img/icon-frame.svg" alt="" width="16" height="16"><b>Token Pet 위젯</b><code>token-pet.png</code></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     15 · 연락처
+     ============================================================ -->
+<section id="contact" class="slide cover cover--end" data-title="연락처">
+  <header class="slide__head"><b><i class="px">Thank you</i></b><span data-num></span></header>
+  <div class="slide__body">
+    <div class="end reveal">
+      <img class="end__pet" src="assets/img/pet.svg" alt="" width="24" height="22">
+      <p class="bubble bubble--end">끝까지 봐 줘서 고마워요!</p>
+    </div>
+    <p class="kicker reveal">Contact</p>
+    <h2 class="cover__name cover__name--end reveal">읽어 주셔서 감사합니다.</h2>
+    <p class="cover__tagline cover__tagline--end reveal">궁금한 점은 아래로 편하게 연락 주세요.</p>
+    <div class="cover__links reveal">
+      <!-- 이메일 넣기: 아래 줄의 주석을 풀고 주소를 바꾼 뒤, 그 아래 "넣을 자리" 줄을 지운다.
+      <a href="mailto:you@example.com">✉ you@example.com</a>
+      -->
+      <span class="chip chip--todo">✉ 이메일 주소 넣을 자리</span>
+      <a href="https://github.com/ara-zo" target="_blank" rel="noopener">GitHub · ara-zo</a>
+      <a href="https://jara102.tistory.com" target="_blank" rel="noopener">Blog · 자라</a>
+      <a href="https://github.com/ara-zo/token-pet" target="_blank" rel="noopener">Token Pet 저장소</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>
