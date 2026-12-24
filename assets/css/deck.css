@@ -185,6 +185,7 @@ code { font-family: var(--mono); }
 /* 칸 비율. 인라인 style로 쓰면 아래 "작은 화면" 규칙(한 칸으로 접기)을 덮어써서 폰에서도 두 칸이 된다.
    클래스로 두고 이 파일에서 그 규칙보다 앞에 둔다. */
 .cols-7-5 { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.cols-2-1 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 .grid > *, .split > * { min-width: 0; }
 .stack { display: flex; flex-direction: column; gap: clamp(10px, 1.2vw, 16px); }
 .stack--even > * { flex: 1; }
@@ -221,8 +222,6 @@ code { font-family: var(--mono); }
 }
 .label--ko { font-family: var(--sans); font-size: 12.5px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--coin); }
 .label--gap { margin-top: 6px; }
-/* Token Pet에서 고른 카드에 두르는 노란 테두리 */
-.card--pick { box-shadow: inset 0 0 0 2px var(--coin); }
 /* 가로로 긴 카드: 왼쪽에 라벨, 오른쪽에 제목과 글 */
 .card--row { flex-direction: row; align-items: center; gap: clamp(12px, 1.4vw, 20px); }
 .card--row > .label { flex: none; width: 64px; }
@@ -284,7 +283,6 @@ a.chip { text-decoration: none; transition: border-color .2s, color .2s; }
 .chip--link { color: var(--sky); }
 a.chip:hover { border-color: var(--coin); color: var(--ink); }
 /* 아직 채우지 않은 자리. 이미지 칸과 같은 점선 */
-.chip--todo { border-style: dashed; border-color: var(--edge); color: var(--ink-3); }
 
 .tag {
   display: inline-flex;
@@ -372,7 +370,7 @@ a.chip:hover { border-color: var(--coin); color: var(--ink); }
 
 /* ---------- 흐름: 번호가 붙은 단계 ---------- */
 
-.route { display: flex; flex-wrap: wrap; gap: 8px 22px; counter-reset: step; }
+.route { display: flex; flex-wrap: wrap; gap: 8px 22px; padding-right: 15px; counter-reset: step; }
 .route li {
   position: relative;
   display: inline-flex;
@@ -400,11 +398,11 @@ a.chip:hover { border-color: var(--coin); color: var(--ink); }
   font-size: 11px;
   color: var(--coin);
 }
-/* 화살표는 뒤 단계의 앞에 붙인다. 줄이 바뀌어도 화살표가 줄 끝에 혼자 남지 않는다. */
-.route li + li::after {
+/* 화살표는 앞 단계의 뒤에 붙인다. 줄이 바뀌면 줄 끝에 남아 다음 줄로 이어진다는 표시가 되고, 카드 왼쪽으로 튀어나가지 않는다. */
+.route li:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: -15px;
+  right: -15px;
   top: 50%;
   width: 8px;
   height: 10px;
@@ -415,7 +413,7 @@ a.chip:hover { border-color: var(--coin); color: var(--ink); }
 .route--sm { gap: 6px 18px; }
 .route--sm li { padding: 4px 10px 4px 5px; font-size: 12.5px; border-radius: 10px; }
 .route--sm li::before { width: 18px; height: 18px; border-radius: 5px; }
-.route--sm li + li::after { left: -13px; }
+.route--sm li:not(:last-child)::after { right: -13px; }
 
 /* ---------- 이미지 칸 ----------
    .shot__box 안에 <img>를 넣으면 안내 글(.shot__ph)이 사라지고 그림이 칸을 채운다. */
@@ -456,6 +454,46 @@ a.chip:hover { border-color: var(--coin); color: var(--ink); }
 .shot__ph code { font-size: 11.5px; color: var(--ink-3); }
 .shot__box:has(> img) .shot__ph { display: none; }
 .shot figcaption { font-size: 12.5px; line-height: 1.45; color: var(--ink-3); text-align: center; }
+/* 그림이 두 장 이상인 칸. shots.js가 is-on을 옮기고 양옆 단추와 장수 점을 넣는다. 스크립트가 없으면 첫 그림만 보인다. */
+.shot__box > img ~ img { opacity: 0; visibility: hidden; }
+.shot--slides .shot__box > img { opacity: 0; visibility: hidden; transition: opacity 0.25s; }
+.shot--slides .shot__box > img.is-on { opacity: 1; visibility: visible; }
+.shot--slides figcaption { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.shot__dots { display: inline-flex; gap: 6px; }
+.shot__dots i { width: 8px; height: 8px; border-radius: 3px; background: var(--edge); }
+.shot__dots i.is-on { width: 20px; background: var(--coin); }
+/* 단추는 그림 바깥 양옆에 둔다. 그림이 덜 작아지도록 칸 밖 여백으로 --out만큼 내보낸다. */
+.shot--slides { --out: 14px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 10px; align-content: center; margin-inline: calc(var(--out) * -1); }
+.shot--slides .shot__box { grid-area: 1 / 2; }
+.shot--slides figcaption { grid-area: 2 / 2; }
+.side:has(.shot--slides) { grid-template-columns: minmax(0, 1fr) minmax(120px, 45%); }
+.side .shot--slides { --out: 6px; column-gap: 6px; }
+/* 위젯 그림의 바탕이 카드와 같은 색이라 선으로 경계를 그린다. 모서리는 그림 속 위젯의 둥글기에 맞춘다. */
+.side .shot__box { border-radius: 8.4% / 6.5%; }
+/* 가장자리가 어두워 배경에 묻히는 그림에는 <img class="is-dark">를 붙인다. 그 그림이 보일 때만 선이 생긴다. */
+.side .shot__box::after,
+.shot__box:has(> img.is-dark.is-on)::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--edge); border-radius: inherit; pointer-events: none; }
+.shot__nav {
+  --size: 40px;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--coin);
+  color: var(--bg);
+  font: 800 22px/1 var(--sans);
+  cursor: pointer;
+}
+.shot__nav--prev { grid-area: 1 / 1; }
+.shot__nav--next { grid-area: 1 / 3; }
+.shot__nav:hover { background: var(--ink); }
+.shot__nav:focus-visible { outline: 2px solid var(--coin); outline-offset: 2px; }
+.side .shot__nav { --size: 32px; border-radius: 11px; font-size: 18px; }
+@media (pointer: coarse) { .shot__nav, .side .shot__nav { --size: 44px; } }
 /* 두 칸으로 놓이는 폭에서는 이미지 칸의 높이가 옆 칸을 따라간다. 비율(--ar)을 준 칸은 그 비율을 지킨다. */
 @media (min-width: 1081px) {
   .split--fill > .shot { align-self: stretch; }
@@ -689,7 +727,8 @@ a.chip:hover { border-color: var(--coin); color: var(--ink); }
 .end { position: relative; display: flex; align-items: flex-end; gap: 6px; }
 .end__pet { width: 96px; height: 88px; image-rendering: pixelated; }
 .bubble--end { position: relative; left: auto; top: auto; margin-bottom: 44px; }
-.bubble--end::after { right: auto; left: 14px; }
+/* 펫이 왼쪽에 있으므로 꼬리도 왼쪽 옆에서 펫을 가리킨다 */
+.bubble--end::after { right: auto; left: -7px; bottom: auto; top: 50%; width: 12px; height: 14px; transform: translateY(-50%); clip-path: polygon(100% 0, 100% 100%, 0 50%); }
 .cover__name--end { font-size: clamp(40px, 4.4vw + 1vh, 80px); letter-spacing: -0.045em; line-height: 1.1; }
 .cover__tagline--end { font-weight: 500; color: var(--ink-2); }
 
@@ -835,7 +874,7 @@ a:focus-visible { outline: 2px solid var(--coin); outline-offset: 3px; }
 
 @media screen and (max-width: 1080px) {
   .grid-4, .quests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .split, .split--even, .cols-7-5 { grid-template-columns: 1fr; }
+  .split, .split--even, .cols-7-5, .cols-2-1 { grid-template-columns: 1fr; }
   .cover--hero .slide__body { grid-template-columns: 1fr; }
   .shot__box { max-height: none; }
   .shot { max-width: 560px; width: 100%; margin: 0 auto; }
@@ -855,7 +894,13 @@ a:focus-visible { outline: 2px solid var(--coin); outline-offset: 3px; }
   .dex__meta { grid-column: 2; justify-content: flex-start; max-width: none; }
   .dex__meta .px { flex-basis: auto; margin-right: 4px; }
   .skill-rows > div { grid-template-columns: 1fr; gap: 4px; }
-  .side { grid-template-columns: 1fr; }
+  .side, .side:has(.shot--slides) { grid-template-columns: 1fr; }
+  /* 좁은 화면에서는 그림을 전체 폭으로 두고 단추를 설명 줄 양끝에 놓는다 */
+  .shot--slides, .side .shot--slides { --out: 0px; }
+  .shot--slides .shot__box { grid-area: 1 / 1 / 2 / 4; }
+  .shot--slides figcaption { align-self: center; }
+  .shot__nav--prev { grid-area: 2 / 1; }
+  .shot__nav--next { grid-area: 2 / 3; }
   .side .shot { max-width: 220px; }
   .head-sub { display: none; }
   .dots { display: none; }
@@ -885,10 +930,14 @@ a:focus-visible { outline: 2px solid var(--coin); outline-offset: 3px; }
   .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   .slide__body { zoom: 1 !important; } /* deck.js fitSlides가 화면용으로 건 배율 */
   .shot__box { max-height: 420px; }
+  /* 넘겨 보던 그림과 상관없이 첫 그림만 찍는다. 설명 줄은 화면에 보이던 그림의 것이라 함께 숨긴다. */
+  .shot--slides .shot__box > img:first-of-type { opacity: 1 !important; visibility: visible !important; }
+  .shot--slides .shot__box > img ~ img { opacity: 0 !important; visibility: hidden !important; }
+  .shot--slides figcaption, .shot__nav { display: none; }
 }
 
 /* ---------- 움직임 줄이기 설정 ----------
    이 블록은 파일 맨 끝에 둔다. 앞에 두면 같은 명시도의 뒤쪽 선언에 덮인다. */
 @media (prefers-reduced-motion: reduce) {
-  .progress, .dots a::before, .dots a span, .cover__links a, .quest, .btn, a.chip, .tag--link { transition: none; }
+  .progress, .dots a::before, .dots a span, .cover__links a, .quest, .btn, a.chip, .tag--link, .shot--slides .shot__box > img { transition: none; }
 }
